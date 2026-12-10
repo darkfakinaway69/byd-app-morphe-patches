@@ -46,9 +46,6 @@ code, patching stops with a "Saved Home and Work" message.
   Assistant's assistant screen (its `ACTION_ASSIST` activity) while `com.overlay.byd.destroyer.assistant` is
   installed. Maps then shows its button, and a tap opens that screen with `ACTION_ASSIST`. Without the app, Maps
   looks for Google's assistant as before. Maps' manifest declares the package so Android 11+ lets Maps see it.
-- Option **Extra floating button** (off by default) also adds the round Gemini button from earlier versions above
-  Maps' zoom buttons (a starter, a content provider Android creates when Maps starts; size, shadow and colour from
-  Maps' settings button).
 - If patching stops with an "Assistant button" message, Maps' assistant code has changed.
 - Its look: Maps draws the button as Gemini's (its own `product_logo_gemini_2025` logo and Gemini listening
   animation) when its Gemini check finds Gemini's car screen (26.10: `gzi.e()`, which looks for `RobinActivity` or
