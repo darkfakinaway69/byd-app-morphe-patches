@@ -65,16 +65,6 @@ code, patching stops with a "Saved Home and Work" message.
   times a second while a song plays. Maps shows them. Nothing else is looked up.
 - The card stays above Maps' Google logo (found by its id); if that logo is removed or renamed, the card keeps its
   usual space from the edge.
-- Map centre: Maps centres the map (and the car while navigating) in its "safe area", the part of the screen no
-  panel covers. Its map viewport follows the safe area's route view bounds; the patch passes their left and right
-  edges through the card (hook: the start of Maps' `SafeArea` constructor, found by its `toString`), which leaves out
-  the open card's side. When the card opens, closes, changes size or side, it asks Maps to work out its safe area
-  again. Maps' own buttons follow the other (primary) bounds, so they stay where they are. Settings → Now playing card
-  → Map centre turns it off.
-- While the card is open, Maps' own panels on the other side, the navigation card (`nav_card_view`) and the
-  Re-center button (`recenter_button_container`), found by their ids, are left out too, as long as a quarter of the
-  map is left. Maps places them with fixed margins, not from the safe area, so this doesn't move them. If one is
-  renamed, the centre just stays beside the card.
 
 **Limits**
 
