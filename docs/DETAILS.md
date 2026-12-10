@@ -50,9 +50,12 @@ code, patching stops with a "Saved Home and Work" message.
   Maps' zoom buttons (a starter, a content provider Android creates when Maps starts; size, shadow and colour from
   Maps' settings button).
 - If patching stops with an "Assistant button" message, Maps' assistant code has changed.
-- Its icon: Gemini's star (the assistant app's `ic_gemini_spark`) in place of Maps' mic. The button is found on
-  Maps' screen by its id's name ("assistant", "mic", "voice" or "gemini") or its description, among small square
-  views; the icon is put back each time Maps' screen draws if Maps changes it. Without that image, Maps' icon stays.
+- Its look: Maps draws the button as Gemini's (its own `product_logo_gemini_2025` logo and Gemini listening
+  animation) when its Gemini check finds Gemini's car screen (26.10: `gzi.e()`, which looks for `RobinActivity` or
+  `Robin2025Activity` in `com.google.android.carassistant`). The patch makes that check say yes while the BYD
+  Destroyer Assistant is installed (hook: its start, found by the `Robin2025Activity` name). Otherwise Maps checks
+  for Google's Gemini as before and shows the old mic. If patching stops with "unexpected Gemini check", Maps' code
+  has changed.
 
 ## Now playing card (Google Maps Automotive + YouTube Music)
 
