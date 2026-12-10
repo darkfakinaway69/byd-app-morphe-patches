@@ -71,6 +71,10 @@ code, patching stops with a "Saved Home and Work" message.
   the open card's side. When the card opens, closes, changes size or side, it asks Maps to work out its safe area
   again. Maps' own buttons follow the other (primary) bounds, so they stay where they are. Settings → Now playing card
   → Map centre turns it off.
+- While the card is open, Maps' own panels on the other side, the navigation card (`nav_card_view`) and the
+  Re-center button (`recenter_button_container`), found by their ids, are left out too, as long as a quarter of the
+  map is left. Maps places them with fixed margins, not from the safe area, so this doesn't move them. If one is
+  renamed, the centre just stays beside the card.
 
 **Limits**
 
