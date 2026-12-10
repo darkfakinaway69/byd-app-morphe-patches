@@ -50,6 +50,9 @@ code, patching stops with a "Saved Home and Work" message.
   Maps' zoom buttons (a starter, a content provider Android creates when Maps starts; size, shadow and colour from
   Maps' settings button).
 - If patching stops with an "Assistant button" message, Maps' assistant code has changed.
+- Its icon: Gemini's star (the assistant app's `ic_gemini_spark`) in place of Maps' mic. The button is found on
+  Maps' screen by its id's name ("assistant", "mic", "voice" or "gemini") or its description, among small square
+  views; the icon is put back each time Maps' screen draws if Maps changes it. Without that image, Maps' icon stays.
 
 ## Now playing card (Google Maps Automotive + YouTube Music)
 
@@ -69,10 +72,10 @@ code, patching stops with a "Saved Home and Work" message.
   panel covers. Its map viewport follows the safe area's route view bounds; the patch passes their left and right
   edges through the card (hook: the start of Maps' `SafeArea` constructor, found by its `toString`). While the card
   is open, they become the widest strip of the map nothing covers: the card, and while navigating Maps' navigation
-  card (`nav_card_view`) and Re-center button (`recenter_button_container`), found by their ids and measured where
-  they are on the screen. So even with both cards on the same side, the centre
-  goes to the part neither covers. If that strip would be under a third of the map, Maps' panels are left out; if
-  even the card's would, Maps keeps its own centre. When anything moves, the card asks Maps to work out its safe area
+  card, trip card and other panels, found on the screen (the outermost raised or solid views, 120 x 48 dp or more,
+  smaller than 60% of the screen across and 80% down), and its Re-center button (`recenter_button_container`). So
+  even with both cards on the same side, the centre goes to the part none covers. If that strip would be under a fifth
+  of the map, Maps keeps its own centre (never a strip that leaves Maps' panels out: that put the car under them). When anything moves, the card asks Maps to work out its safe area
   again. Maps' own buttons follow the other (primary) bounds, and Maps' panels have fixed margins, so neither moves.
   Settings → Now playing card → Map centre turns it off.
 - In 3D (tilted) view the road can lean a little when the centre moves sideways: Maps keeps the horizon's vanishing
@@ -81,6 +84,13 @@ code, patching stops with a "Saved Home and Work" message.
   screen: the navigation card and the search box count most, then the round map buttons (settings, mute, zoom,
   compass). Anything as wide as half the screen (an open search) is skipped. When none is shown, the card keeps the
   side it found last. It springs over when Maps' controls change sides (say, navigation starts).
+- Dragged sideways past the middle, the card goes to the side of Maps' controls instead (kept): its outer edge lines
+  up with Maps' panels there (else just past the round buttons), and up and down it keeps to the tallest free space
+  between Maps' panels, buttons and logo there, 24 dp from each. If it doesn't fit there, it goes back to the other
+  side.
+- The large card's height: while navigating, the free space between Maps' panels on their side (between the
+  navigation card and the trip card) less 24 dp above and below, kept; 290 to 440 dp; 440 dp until it is measured.
+  The card is 400 dp wide at most (55% of a wide screen, not under 320 dp).
 
 **Limits**
 
