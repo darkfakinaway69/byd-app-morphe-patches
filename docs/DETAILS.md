@@ -39,14 +39,17 @@ code, patching stops with a "Saved Home and Work" message.
 
 ## Assistant button (Google Maps Automotive)
 
-- A starter (a content provider Android creates when Maps starts) adds the button to the screen that has Maps' zoom
-  buttons, found by their ids (`map_buttons_view_zoom_in` / `_zoom_out`), and keeps it above them as Maps' layout
-  changes.
-- Size and shadow come from Maps' settings button (`map_buttons_view_settings_button`); its space above the zoom
-  buttons is twice the space between the settings and speaker buttons. Its colour is read from the settings button
-  as it draws (again after a day / night change).
-- A tap sends `ACTION_ASSIST` to `com.overlay.byd.destroyer.assistant`, or opens the app if that fails. Maps' manifest
-  declares that package so Android 11+ lets Maps see it. The button shows the app's own spark image.
+- Maps has its own assistant button (the mic, with Gemini's look on newer Maps). It opens Google's car assistant
+  (`com.google.android.carassistant`: Gemini's `RobinActivity`, or the older `VoicePlateActivity`), and Maps shows it
+  only when it finds one of those screens, so on a head unit without Google services it is hidden.
+- The patch makes Maps' lookup of that screen (the method that names `VoicePlateActivity`) return the BYD Destroyer
+  Assistant's assistant screen (its `ACTION_ASSIST` activity) while `com.overlay.byd.destroyer.assistant` is
+  installed. Maps then shows its button, and a tap opens that screen with `ACTION_ASSIST`. Without the app, Maps
+  looks for Google's assistant as before. Maps' manifest declares the package so Android 11+ lets Maps see it.
+- Option **Extra floating button** (off by default) also adds the round Gemini button from earlier versions above
+  Maps' zoom buttons (a starter, a content provider Android creates when Maps starts; size, shadow and colour from
+  Maps' settings button).
+- If patching stops with an "Assistant button" message, Maps' assistant code has changed.
 
 ## Now playing card (Google Maps Automotive + YouTube Music)
 
@@ -62,6 +65,12 @@ code, patching stops with a "Saved Home and Work" message.
   times a second while a song plays. Maps shows them. Nothing else is looked up.
 - The card stays above Maps' Google logo (found by its id); if that logo is removed or renamed, the card keeps its
   usual space from the edge.
+- Map centre: Maps centres the map (and the car while navigating) in its "safe area", the part of the screen no
+  panel covers. Its map viewport follows the safe area's route view bounds; the patch passes their left and right
+  edges through the card (hook: the start of Maps' `SafeArea` constructor, found by its `toString`), which leaves out
+  the open card's side. When the card opens, closes, changes size or side, it asks Maps to work out its safe area
+  again. Maps' own buttons follow the other (primary) bounds, so they stay where they are. Settings → Now playing card
+  → Map centre turns it off.
 
 **Limits**
 
@@ -81,6 +90,12 @@ Files by Google stops at start-up without Google Play services. This patch point
 Files by Google only lists USB drives on Android 12 and newer, and on older Android also leaves them out of the SD
 card entry. This patch removes that Android 12 check; when Files still finds no USB drive, it falls back to the
 system's mounts.
+
+Files also shows its "USB storage" entry only when Android's USB device list has a mass storage device with a product
+name. On head units the drive is often behind the car's USB hub or listed without a name, so Files hid a drive it had
+found. Now, while a USB drive is mounted, that check returns the drive's name (its label) and the entry shows. The
+[Patch log](../README.md#patch-log) shows what the USB device list holds (`FilesUsb: USB devices`) and the entry
+(`FilesUsb: USB storage entry`).
 
 **Limits.** No eject button (only system apps can unmount a drive): eject it from the car's settings, or unplug it.
 Checked against Files by Google 1.13298.
