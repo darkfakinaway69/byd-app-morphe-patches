@@ -70,15 +70,17 @@ code, patching stops with a "Saved Home and Work" message.
   edges through the card (hook: the start of Maps' `SafeArea` constructor, found by its `toString`). While the card
   is open, they become the widest strip of the map nothing covers: the card, and while navigating Maps' navigation
   card (`nav_card_view`) and Re-center button (`recenter_button_container`), found by their ids and measured where
-  they are on the screen. So the driving side setting doesn't matter: with both cards on the same side, the centre
+  they are on the screen. So even with both cards on the same side, the centre
   goes to the part neither covers. If that strip would be under a third of the map, Maps' panels are left out; if
   even the card's would, Maps keeps its own centre. When anything moves, the card asks Maps to work out its safe area
   again. Maps' own buttons follow the other (primary) bounds, and Maps' panels have fixed margins, so neither moves.
   Settings → Now playing card → Map centre turns it off.
 - In 3D (tilted) view the road can lean a little when the centre moves sideways: Maps keeps the horizon's vanishing
   point in the middle of the screen.
-- While Maps' navigation card is shown, the card keeps to the side away from it, whatever the driving side setting
-  says, and springs over when navigation starts or ends.
+- The card's side isn't a setting: it keeps to the side away from Maps' own controls, measured where they are on the
+  screen: the navigation card and the search box count most, then the round map buttons (settings, mute, zoom,
+  compass). Anything as wide as half the screen (an open search) is skipped. When none is shown, the card keeps the
+  side it found last. It springs over when Maps' controls change sides (say, navigation starts).
 
 **Limits**
 
