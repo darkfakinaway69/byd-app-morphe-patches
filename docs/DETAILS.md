@@ -123,6 +123,22 @@ found. Now, while a USB drive is mounted, that check returns the drive's name (i
 **Limits.** No eject button (only system apps can unmount a drive): eject it from the car's settings, or unplug it.
 Checked against Files by Google 1.13298.
 
+## Disable Recents (Files by Google)
+
+Browse adds its Recents row as a fragment ("QUICK_ACCESS_FRAGMENT") when it isn't there yet. The patch jumps past
+that, so neither of Recents' designs is added. Off by default. Checked against Files by Google 1.13298.
+
+## Disable Safe folder (Files by Google)
+
+- **Browse**: Collections builds its list (Favorites, Safe folder); the patch drops the Safe folder card from it and
+  keeps the rest of that code as it is.
+- **Settings**: the "Safe folder" row in the Browse section is no longer added.
+- **Menus**: every menu inflate and every `MenuItem.setVisible` in Files goes through the extension (`FilesHide`),
+  which keeps "Move to Safe folder", "Move out of Safe folder" and "Show/Hide Safe folder" hidden.
+
+Files already in Safe folder are not touched or deleted, but there is no way to open Safe folder any more: move them
+out first. Off by default. Checked against Files by Google 1.13298.
+
 ## Assistant autoplay (YouTube Music)
 
 **Why it's needed.** Apps ask a music app to play something with a "play from search" request. YouTube Music only
