@@ -293,8 +293,8 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
   `Spring` (motion), `PageDots` (the page indicators), `PullBar` (the bar beside an open card) and `SkipMotion` (the previous / next buttons' press animation). The patches: `livecard/LiveCardNowPlayingPatch.kt` (both Now playing patches).
   - `livecard/nowplaying/`: Live card: Now playing (the card, its settings, the connection to the music apps).
   - `livecard/nowplaying/youtubemusic/`: YouTube Music only: `YouTubeMusicSupport` (Live card: Now playing support,
-    runs in YouTube Music) and `YouTubeLyrics` (YouTube Music's own lyrics, looked up by Maps). Other music apps get
-    their own folder beside it.
+    runs in YouTube Music) and `YouTubeLyrics` (YouTube Music's own lyrics, looked up by Maps).
+  - `livecard/nowplaying/spotify/`: Spotify only: `SpotifySupport` (Live card: Now playing support, runs in Spotify).
 - `maps/byd/`: BYD GPS stability and BYD navigation voice volume (Maps). `BydCar` says whether the head unit is a
   BYD and which DiLink.
 - `maps/microg/` and `maps/android10/` (patches only): MicroG-RE support and Android 10 support (Maps); `maps/MapsCode.kt`
