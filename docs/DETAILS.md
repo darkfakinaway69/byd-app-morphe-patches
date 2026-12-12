@@ -141,6 +141,81 @@ code, patching stops with a "Saved Home and Work" message.
 - If the card never shows, turn on [Patch log](../README.md#patch-log) for Maps and look for `MapsNowPlaying` (for
   example "refused the connection": YouTube Music was not patched with Live card: Now playing support).
 
+## BYD GPS stability (Google Maps Automotive)
+
+Based on fangkampanat's BYD GPS interval and BYD location flicker fix (GPLv3). Differences from his:
+
+- **Where it hooks**: his patch changes the one 100 ms "gps" request in Maps' guidance code (found by its literal
+  values). This one hooks Maps' location request wrapper itself, so every GPS request goes through `BydGps.interval`,
+  whatever part of Maps makes it and however a Maps update writes it.
+- **Which cars**: his asks every 500 ms on Android 10 BYDs only. This one uses 500 ms on DiLink 3 and, on other BYD
+  head units, measures the rate the car delivers (a passive listener reads the fixes Maps already gets for 40 gaps,
+  while Maps asks at its own rate) and uses it from then on; measured again every 30 days. Never slower than 1 s.
+- **Flicker**: the same 3 s hold on a location-off broadcast, but a broadcast held back is cancelled as soon as
+  location comes back, and it only runs on BYD head units.
+- Logs to the patch log under `BydGps`.
+
+## BYD navigation voice volume (Google Maps Automotive)
+
+Based on fangkampanat's BYD navigation volume (GPLv3). Maps plays its voice and alert sounds with MediaPlayer, as
+navigation guidance on the music stream, which DiLink routes by the media volume. Every `MediaPlayer.setAudioStreamType`
+and `setAudioAttributes` call in Maps' code goes to `BydNavigationVoice` (his finds three calls by their log
+messages), which gives the player BYD's navigation stream 14 when it has a volume range, checked once per process.
+If the player refuses it, Maps' own call runs, and later calls skip stream 14. Logs under `BydVoice`.
+
+With fangkampanat's own versions of these patches selected too, this one fails (his already changed the calls): select
+one or the other.
+
+## MicroG-RE support (Google Maps Automotive)
+
+Written for this source; fangkampanat's Google Maps Automotive for MicroG-RE (GPLv3) showed it could be done. What
+it does to Maps (`maps/microg/MapsMicroGPatch.kt`, runtime side `maps/MapsSupport`):
+
+- **Name**: the app becomes `app.morphe.android.apps.maps` (the way Morphe renames YouTube Music) with everything
+  Android keeps per app: its processes and task affinities, its own permissions, and every content provider name
+  (also the three that don't start with the package, `google_maps_settings` and co., which would clash with stock
+  Maps). Maps' shared user ID with phone Maps is removed. The names Maps' code uses (its `:horizon` process, those
+  providers) are renamed in the code too.
+- **Play services names**: every Play services package, permission, intent action, provider and the `com.google`
+  account type in the manifest and in Maps' code points at MicroG-RE (`app.revanced`). The location service is the
+  exception: MicroG-RE versions answer to Google's action or to their own, so `MapsSupport.locationAction` asks which
+  one the installed MicroG-RE has, each time.
+- **Checks**: Play services' version and availability checks pass. The manifest tells MicroG-RE the original package
+  and Google's Maps certificate, which Google's servers accept for Maps' key.
+- **Car service**: Android Automotive's car library (`android.car`) isn't on a BYD's plain Android. Each
+  `Car.createCar` call in Maps goes through a bridge in `MapsSupport` that answers "no car service" without it.
+- **System user**: on a device that says it is a car, Maps quits at start as user 0 (which Android Automotive keeps for
+  itself). A BYD runs everything as user 0, so that exit is skipped.
+- **Start-up check**: opening Maps says what to do if MicroG-RE is missing or turned off (once per start), and logs
+  under `MapsMicroG` when MicroG-RE may not run in the background.
+
+Tested with Maps 26.11 on the Android 17 emulator (map, tiles, onboarding) and Android 10 emulator (start-up,
+onboarding, settings). On the x86_64 Android 10 emulator the map stays empty: MicroG-RE's network library (Cronet)
+exists only for ARM, so Maps there has no connection. ARM head units have it; Android 14 and up use Android's own.
+
+Can't be combined with fangkampanat's Maps patches: nearly all of them depend on his MicroG-RE patch, and the second
+rename fails ("Expected com.google.android.apps.maps, found ...").
+
+## Android 10 support (Google Maps Automotive)
+
+Maps 26.11 has `minSdkVersion` 32. Its compiler (R8) therefore dropped every `SDK_INT` check for Android 12L and
+below, so Maps calls Android 11 and 12 members directly and uses classes Android 10 doesn't have. The patch
+(`maps/android10/Android10SupportPatch.kt`) lowers `minSdkVersion` to 29 and adds the **mapscompat** extension:
+
+- `app.mapsvoice.mapscompat.Api`: a static shim for each Android 11/12 member Maps uses on a class Android 10 has,
+  named `Owner_member` (the object as first parameter), `Owner_get_FIELD` or `Owner_new`. Each uses the real member
+  where Android has it and an Android 10 fallback below its level (`Fallbacks`: insets from the system UI flags, the
+  window size from the display, NetworkRequest capabilities read one by one, percent formatting, ...).
+- Stand-ins for the classes Android 10 lacks, under their `android.*` names (`android.view.WindowMetrics`,
+  `android.util.CloseGuard`, ...), with the members Maps uses. Android's own classes win where they exist, so newer
+  Android never sees them.
+- The patch rewrites every matching call, field read and `new` in Maps' code to the shim, whatever the call site.
+  Members still without a shim are listed in the patch log, so a newer Maps shows what is missing.
+- Cronet's telemetry (`android.net.http.EnableTelemetry`) is turned off in the manifest.
+
+mapscompat is generated from what Maps 26.11 uses and built outside Gradle (Gradle can't compile `android.*` class
+names): see `prebuilt/mapscompat/HANDOVER.md`; `build.sh` writes `patches/src/main/resources/extensions/mapscompat.mpe`.
+
 ## MicroG-RE support (Files by Google)
 
 Files by Google stops at start-up without Google Play services. This patch points it at MicroG-RE
@@ -212,11 +287,16 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
 
 - `assistant/`: Assistant button (Maps).
 - `livecard/`: the Live cards (Maps). Shared by every card: `MapCentre` (Maps' panels, moving the map aside) and
-  `Spring` (motion), `PageDots` (the page indicators), `PullBar` (the bar beside an open card) and `SkipMotion` (the previous / next buttons' pressed shape and motion). The patches: `livecard/LiveCardNowPlayingPatch.kt` (both Now playing patches).
+  `Spring` (motion), `PageDots` (the page indicators), `PullBar` (the bar beside an open card) and `SkipMotion` (the previous / next buttons' press animation). The patches: `livecard/LiveCardNowPlayingPatch.kt` (both Now playing patches).
   - `livecard/nowplaying/`: Live card: Now playing (the card, its settings, the connection to the music apps).
   - `livecard/nowplaying/youtubemusic/`: YouTube Music only: `YouTubeMusicSupport` (Live card: Now playing support,
     runs in YouTube Music) and `YouTubeLyrics` (YouTube Music's own lyrics, looked up by Maps). Other music apps get
     their own folder beside it.
+- `maps/byd/`: BYD GPS stability and BYD navigation voice volume (Maps). `BydCar` says whether the head unit is a
+  BYD and which DiLink.
+- `maps/microg/` and `maps/android10/` (patches only): MicroG-RE support and Android 10 support (Maps); `maps/MapsCode.kt`
+  holds what Maps' patches share. In the extension, `maps/MapsSupport` is MicroG-RE support's runtime side. Android 10
+  support's code is the separate mapscompat extension in `prebuilt/mapscompat/`.
 - `patchlog/`: Patch log.
 
 Not in folders yet: patches in `files/` (Files by Google) and `music/` (Assistant autoplay), Maps' voice and Home/Work
