@@ -105,14 +105,23 @@ code, patching stops with a "Saved Home and Work" message.
 - The large card is 480 dp tall (less on a shorter screen), never shorter than all it shows plus two lines of lyrics.
   The lyrics are 20 sp where three lines fit, else 18 or 16 sp; the fade above and below them only takes the room past
   two lines, so two whole lines always show. The card is 400 dp wide at most (55% of a wide screen, not under 320 dp).
-- Closed: a 6 x 72 dp bar 12 dp from the screen's edge, on the card's side (near black by day, light grey at night),
-  in a 44 x 120 dp touch area. Pulled 28 dp toward the map (or tapped), the card opens from it, the bar growing into the
-  card (Material 3 Expressive springs). The open card has a 6 x 64 dp bar beside it on its map side (36 x 112 dp touch
-  area): pulled 64 dp toward the edge, or flung, the card closes to its bar; less, and it springs back.
+- The card is always in the middle of its room up and down (between Maps' panels on its side). Dragged up or down,
+  it gives a little and springs back.
+- Closed: a 6 x 72 dp bar 20 dp from the screen's edge, in the middle of its height (near black by day, light grey at
+  night), in a 72 x 160 dp touch area kept out of Android's back gesture (system gesture exclusion, Android 10+).
+  Pulled 16 dp toward the map (or tapped), the card opens from it, the bar growing into the card (Material 3
+  Expressive springs). The open card has a 6 x 64 dp bar 3 dp beside it on its map side (36 x 112 dp touch area):
+  pulled 64 dp toward the edge, or flung, the card closes to its bar; less, and it springs back.
 - Layouts of the large card (Settings → Album art, or a sideways swipe): Background (the picture behind the whole
-  card) or Cover (a square cover at the top with rounded corners and the music app's icon on its corner; the lyrics
-  under it, then the title; the card in the picture's colour). The cover is never under 112 dp; the large card grows a
-  little for it if needed. The cover grows in with a spring and the rest of the card slides to its place.
+  card) or Cover (a square cover in the middle with rounded corners, the music app's icon at the top left as in the
+  other layout; the lyrics under it, then the title; the card in the picture's colour). The cover is never under
+  112 dp and has 16 dp under it; the large card grows a little for it if needed.
+- Lyrics: a box of three lines at 20 sp (two at 18 sp with the cover), the line being sung in bold at its top and the
+  next ones dimmer under it, fading at the bottom. A line that wraps takes two of the box's lines.
+- Motion (Material 3 Expressive springs): lyrics on, the room opens (the cover shrinks to make it, the title and the
+  rest spring to their places) and the lyrics rise and fade in; off, they fade out fast, then the room closes. A
+  layout change works the same way: the cover grows in from its middle (a little past, then back) or shrinks away,
+  and everything else springs to its new place.
 - Page indicators (Material 3 Expressive): dots in the card's padding, so they never cover the lyrics or the title.
   Horizontal, at the top middle: which layout shows. Vertical, on the card's map-side edge (which gets 6 dp more
   padding for it): which Live card shows, with the card's icon; it only appears once there are two or more Live
