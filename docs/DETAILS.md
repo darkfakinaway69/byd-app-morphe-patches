@@ -17,13 +17,14 @@ Google's TTS app (most BYD units), the device voice stays silent.
   voice).
 - Maps chooses from its server settings whether directions come from Google's online voice, the device voice, or both.
   While another engine is chosen, the patch makes that choice "device voice only", so the chosen engine speaks every
-  prompt. This part is ported from fangkampanat's Navigation speech patch (GPLv3).
+  prompt. This part is based on fangkampanat's Navigation speech patch (GPLv3).
 
 **Limits**
 
-- Turn off fangkampanat's Navigation speech patch: both change the same code, so with both selected one fails.
-- The voice-choice part recognizes the Maps layouts fangkampanat's patch knows (26.36 to 26.43, checked against
-  26.10.120003.E). If Google changes that code, patching stops with "Unrecognized navigation TTS layout".
+- The voice choice is recognized by what the code does (the setting's default, its "local only" and "online only"
+  branches, and that "local only" creates the device voice alone), not by its exact layout, so small compiler changes
+  between Maps versions don't break it. Checked against 26.10.120003.E and 26.11.300002.E. If Google really changes
+  that code, patching stops with "Unrecognized navigation TTS layout" rather than change the wrong code.
 
 ## Saved Home and Work (Google Maps Automotive)
 
@@ -90,7 +91,7 @@ code, patching stops with a "Saved Home and Work" message.
   smaller than 60% of the screen across), and its Re-center button (`recenter_button_container`). If that strip would
   be under a fifth of the map, Maps keeps its own centre (never a strip that leaves Maps' panels out: that put the car
   under them). When anything moves, the card asks Maps to work out its safe area again. Maps' own buttons follow the
-  other (primary) bounds, and Maps' panels have fixed margins, so neither moves. Settings → Live card: Now playing →
+  other (primary) bounds, and Maps' panels have fixed margins, so neither moves. Settings → Morphe BYD Settings → Live card: Now playing →
   Move the map aside turns it off.
 - In 3D (tilted) view the road can lean a little when the centre moves sideways: Maps keeps the horizon's vanishing
   point in the middle of the screen.
@@ -168,8 +169,7 @@ one or the other.
 
 ## MicroG-RE support (Google Maps Automotive)
 
-Written for this source; fangkampanat's Google Maps Automotive for MicroG-RE (GPLv3) showed it could be done. What
-it does to Maps (`maps/microg/MapsMicroGPatch.kt`, runtime side `maps/MapsSupport`):
+What it does to Maps (`maps/microg/MapsMicroGPatch.kt`, runtime side `maps/MapsSupport`):
 
 - **Name**: the app becomes `app.morphe.android.apps.maps` (the way Morphe renames YouTube Music) with everything
   Android keeps per app: its processes and task affinities, its own permissions, and every content provider name
@@ -286,6 +286,9 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
 `extensions/extension/src/main/java/app/mapsvoice/extension/`. Folders, in both:
 
 - `assistant/`: Assistant button (Maps).
+- `settings/`: Morphe BYD Settings: `BydSettings` (the one row in Maps' Settings and its list) and `SettingsPage` (the
+  panels, light or dark as the system is set). The patch side: `settings/BydSettingsRow.kt` (adds the row once, from
+  whichever selected patch has settings).
 - `livecard/`: the Live cards (Maps). Shared by every card: `MapCentre` (Maps' panels, moving the map aside) and
   `Spring` (motion), `PageDots` (the page indicators), `PullBar` (the bar beside an open card) and `SkipMotion` (the previous / next buttons' press animation). The patches: `livecard/LiveCardNowPlayingPatch.kt` (both Now playing patches).
   - `livecard/nowplaying/`: Live card: Now playing (the card, its settings, the connection to the music apps).
