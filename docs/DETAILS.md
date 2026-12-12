@@ -46,6 +46,10 @@ code, patching stops with a "Saved Home and Work" message.
   Assistant's assistant screen (its `ACTION_ASSIST` activity) while `com.overlay.byd.destroyer.assistant` is
   installed. Maps then shows its button, and a tap opens that screen with `ACTION_ASSIST`. Without the app, Maps
   looks for Google's assistant as before. Maps' manifest declares the package so Android 11+ lets Maps see it.
+- Its place: Maps shows its round buttons in the order of one column's children, with the assistant's place
+  (`one_bar_mic_view`) first. The patch moves it to right after the compass's (`map_buttons_view_compass_container`)
+  when Maps builds the column (hook: the constructor that looks up both ids). If a Maps version has no such column,
+  the button stays where Maps puts it, and the patch log says so.
 - If patching stops with an "Assistant button" message, Maps' assistant code has changed.
 - Its look: Maps draws the button as Gemini's (its own `product_logo_gemini_2025` logo and Gemini listening
   animation) when its Gemini check finds Gemini's car screen (26.10: `gzi.e()`, which looks for `RobinActivity` or
@@ -54,18 +58,26 @@ code, patching stops with a "Saved Home and Work" message.
   for Google's Gemini as before and shows the old mic. If patching stops with "unexpected Gemini check", Maps' code
   has changed.
 
-## Now playing card (Google Maps Automotive + YouTube Music)
+## Live card: Now playing (Google Maps Automotive) and its support patch (YouTube Music)
 
 **How it works**
 
-- Maps connects to YouTube Music's player the way Android Auto does (its media browser service) while Maps is on
-  screen, and lets it go 10 seconds after Maps leaves the screen.
+- Maps connects to the music apps' players the way Android Auto does (their media browser service) while Maps is on
+  screen, and lets them go 10 seconds after Maps leaves the screen. With several apps in the "Music apps" option it
+  connects to each and shows the one that started playing last (paused, the one shown stays).
 - YouTube Music only accepts apps on its allowlist. Google's Maps is on it by Google's signature, which a patched Maps
-  no longer has, so the YouTube Music half of the patch accepts Maps again (hook: the start of
+  no longer has, so "Live card: Now playing support" accepts Maps again (hook: the start of
   `AllowlistManager.isAllowlistedForMediaBrowser`).
-- Lyrics: YouTube Music copies the lyrics Morphe's Third-party lyrics found (every line and its time, with your
-  provider choice) and which line is being sung (with your lyrics offset) into its media session's extras, about five
-  times a second while a song plays. Maps shows them. Nothing else is looked up.
+- Lyrics, first choice: YouTube Music copies the lyrics Morphe's Third-party lyrics found (every line and its time,
+  with your provider choice) and which line is being sung (with your lyrics offset) into its media session's extras,
+  about five times a second while a song plays.
+- Lyrics, second choice (Third-party lyrics has none, isn't selected, or Settings → Lyrics → YouTube Music): Maps asks
+  YouTube Music's web service, as YouTube Music's website does: the song's video id (the media id YouTube Music gives
+  its player, else the first song a YouTube Music search for the title and artist finds), its "next" page's lyrics
+  tab, then that lyrics page: timed lines when it has them, else plain text. Only the title, artist and video id are
+  sent, to music.youtube.com. A failed lookup is tried again after 30 seconds.
+- The font: Maps asks Google Play services for Google Sans and uses a system font when it can't get it (as on a head
+  unit without Google services). The card copies the font of a text Maps shows, so it matches either way.
 - The card stays above Maps' Google logo (found by its id); if that logo is removed or renamed, the card keeps its
   usual space from the edge.
 - Map centre: Maps centres the map (and the car while navigating) in its "safe area", the part of the screen no
@@ -73,32 +85,33 @@ code, patching stops with a "Saved Home and Work" message.
   edges through the card (hook: the start of Maps' `SafeArea` constructor, found by its `toString`). While the card
   is open, they become the widest strip of the map nothing covers: the card, and while navigating Maps' navigation
   card, trip card and other panels, found on the screen (the outermost raised or solid views, 120 x 48 dp or more,
-  smaller than 60% of the screen across and 80% down), and its Re-center button (`recenter_button_container`). So
-  even with both cards on the same side, the centre goes to the part none covers. If that strip would be under a fifth
-  of the map, Maps keeps its own centre (never a strip that leaves Maps' panels out: that put the car under them). When anything moves, the card asks Maps to work out its safe area
-  again. Maps' own buttons follow the other (primary) bounds, and Maps' panels have fixed margins, so neither moves.
-  Settings → Now playing card → Map centre turns it off.
+  smaller than 60% of the screen across), and its Re-center button (`recenter_button_container`). If that strip would
+  be under a fifth of the map, Maps keeps its own centre (never a strip that leaves Maps' panels out: that put the car
+  under them). When anything moves, the card asks Maps to work out its safe area again. Maps' own buttons follow the
+  other (primary) bounds, and Maps' panels have fixed margins, so neither moves. Settings → Live card: Now playing →
+  Move the map aside turns it off.
 - In 3D (tilted) view the road can lean a little when the centre moves sideways: Maps keeps the horizon's vanishing
   point in the middle of the screen.
 - The card's side isn't a setting: it keeps to the side away from Maps' own controls, measured where they are on the
   screen: the navigation card and the search box count most, then the round map buttons (settings, mute, zoom,
   compass). Anything as wide as half the screen (an open search) is skipped. When none is shown, the card keeps the
   side it found last. It springs over when Maps' controls change sides (say, navigation starts).
-- Dragged sideways past the middle, the card goes to the side of Maps' controls instead (kept): its outer edge lines
-  up with Maps' panels there (else just past the round buttons), and up and down it keeps to the tallest free space
-  between Maps' panels, buttons and logo there, 24 dp from each. If it doesn't fit there, it goes back to the other
-  side.
-- The large card's height: while navigating, the free space between Maps' panels on their side (between the
-  navigation card and the trip card) less 24 dp above and below, kept; 290 to 440 dp; 440 dp until it is measured.
-  The card is 400 dp wide at most (55% of a wide screen, not under 320 dp).
+- It keeps off Maps' panels and lists (search results, recent places, categories: found by their ids, however wide
+  they are). If the large card has no room for 0.3 seconds, it turns small; if the small one has none, it closes to
+  the round button. It goes back after 0.7 seconds with room. This isn't saved: the chosen size and closed state
+  stay. The Patch log says "card: closed for now", "card: small for now" or "card: as chosen again".
+- The large card is 480 dp tall (less on a shorter screen), never shorter than all it shows plus two lines of lyrics.
+  The lyrics are 20 sp where three lines fit, else 18 or 16 sp; the fade above and below them only takes the room past
+  two lines, so two whole lines always show. The card is 400 dp wide at most (55% of a wide screen, not under 320 dp).
 
 **Limits**
 
-- No lyrics show (the song's picture shows instead) without Morphe's Third-party lyrics in YouTube Music, with its
-  lyrics turned off there, while it is still looking, or when it found none.
+- YouTube Music's own lyrics need an internet connection, and the search can pick another version of the song when
+  YouTube Music doesn't give its player the video id.
 - If Third-party lyrics' "lyrics in media session" setting is on, the card still shows the real title and artist.
+- Other music apps only work if their player lets Maps connect, and show no lyrics: only YouTube Music has them.
 - If the card never shows, turn on [Patch log](../README.md#patch-log) for Maps and look for `MapsNowPlaying` (for
-  example "refused the connection": YouTube Music was not patched with Now playing card).
+  example "refused the connection": YouTube Music was not patched with Live card: Now playing support).
 
 ## MicroG-RE support (Files by Google)
 
@@ -162,3 +175,22 @@ into the app's storage, up to about 4 MB (the oldest part is dropped). Nothing i
 
 Raise `version` in `gradle.properties` and push: GitHub builds and publishes the release, and Morphe Manager offers
 the update.
+
+
+## Code layout (developer)
+
+Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to the apps:
+`extensions/extension/src/main/java/app/mapsvoice/extension/`. Folders, in both:
+
+- `assistant/`: Assistant button (Maps).
+- `livecard/`: the Live cards (Maps). Shared by every card: `MapCentre` (Maps' panels, moving the map aside) and
+  `Spring` (motion). The patches: `livecard/LiveCardNowPlayingPatch.kt` (both Now playing patches).
+  - `livecard/nowplaying/`: Live card: Now playing (the card, its settings, the connection to the music apps).
+  - `livecard/nowplaying/youtubemusic/`: YouTube Music only: `YouTubeMusicSupport` (Live card: Now playing support,
+    runs in YouTube Music) and `YouTubeLyrics` (YouTube Music's own lyrics, looked up by Maps). Other music apps get
+    their own folder beside it.
+- `patchlog/`: Patch log.
+
+Not in folders yet: patches in `files/` (Files by Google) and `music/` (Assistant autoplay), Maps' voice and Home/Work
+patches at the top; in the extension, `FilesHide`, `FilesUsb`, `AssistantAutoplay`, `VoiceEngine*` and `SavedPlaces`
+at the top.
