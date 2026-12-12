@@ -47,9 +47,11 @@ code, patching stops with a "Saved Home and Work" message.
   installed. Maps then shows its button, and a tap opens that screen with `ACTION_ASSIST`. Without the app, Maps
   looks for Google's assistant as before. Maps' manifest declares the package so Android 11+ lets Maps see it.
 - Its place: Maps shows its round buttons in the order of one column's children, with the assistant's place
-  (`one_bar_mic_view`) first. The patch moves it to right after the compass's (`map_buttons_view_compass_container`)
-  when Maps builds the column (hook: the constructor that looks up both ids). If a Maps version has no such column,
-  the button stays where Maps puts it, and the patch log says so.
+  (`one_bar_mic_view`) first (26.10's column: assistant, mute, compass, report incident, charging filters). The patch
+  moves it to the end of that column, below the compass (`map_buttons_view_compass_container`) and the report
+  incident button, when Maps builds the column (hook: the constructor that looks up both ids), and back to the end
+  whenever Maps adds or moves a button later. If a Maps version has no such column, the button stays where Maps puts
+  it, and the patch log says so.
 - If patching stops with an "Assistant button" message, Maps' assistant code has changed.
 - Its look: Maps draws the button as Gemini's (its own `product_logo_gemini_2025` logo and Gemini listening
   animation) when its Gemini check finds Gemini's car screen (26.10: `gzi.e()`, which looks for `RobinActivity` or
@@ -98,11 +100,23 @@ code, patching stops with a "Saved Home and Work" message.
   side it found last. It springs over when Maps' controls change sides (say, navigation starts).
 - It keeps off Maps' panels and lists (search results, recent places, categories: found by their ids, however wide
   they are). If the large card has no room for 0.3 seconds, it turns small; if the small one has none, it closes to
-  the round button. It goes back after 0.7 seconds with room. This isn't saved: the chosen size and closed state
+  its bar. It goes back after 0.7 seconds with room. This isn't saved: the chosen size and closed state
   stay. The Patch log says "card: closed for now", "card: small for now" or "card: as chosen again".
 - The large card is 480 dp tall (less on a shorter screen), never shorter than all it shows plus two lines of lyrics.
   The lyrics are 20 sp where three lines fit, else 18 or 16 sp; the fade above and below them only takes the room past
   two lines, so two whole lines always show. The card is 400 dp wide at most (55% of a wide screen, not under 320 dp).
+- Closed: a 6 x 72 dp bar 12 dp from the screen's edge, on the card's side (near black by day, light grey at night),
+  in a 44 x 120 dp touch area. Pulled 28 dp toward the map (or tapped), the card opens from it, the bar growing into the
+  card (Material 3 Expressive springs). The open card has a 6 x 64 dp bar beside it on its map side (36 x 112 dp touch
+  area): pulled 64 dp toward the edge, or flung, the card closes to its bar; less, and it springs back.
+- Layouts of the large card (Settings → Album art, or a sideways swipe): Background (the picture behind the whole
+  card) or Cover (a square cover at the top with rounded corners and the music app's icon on its corner; the lyrics
+  under it, then the title; the card in the picture's colour). The cover is never under 112 dp; the large card grows a
+  little for it if needed. The cover grows in with a spring and the rest of the card slides to its place.
+- Page indicators (Material 3 Expressive): dots in the card's padding, so they never cover the lyrics or the title.
+  Horizontal, at the top middle: which layout shows. Vertical, on the card's map-side edge (which gets 6 dp more
+  padding for it): which Live card shows, with the card's icon; it only appears once there are two or more Live
+  cards. Both show when the card opens, is touched or changes layout, and fade away 2.5 seconds later.
 
 **Limits**
 
@@ -184,7 +198,7 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
 
 - `assistant/`: Assistant button (Maps).
 - `livecard/`: the Live cards (Maps). Shared by every card: `MapCentre` (Maps' panels, moving the map aside) and
-  `Spring` (motion). The patches: `livecard/LiveCardNowPlayingPatch.kt` (both Now playing patches).
+  `Spring` (motion), `PageDots` (the page indicators) and `PullBar` (the bar beside an open card). The patches: `livecard/LiveCardNowPlayingPatch.kt` (both Now playing patches).
   - `livecard/nowplaying/`: Live card: Now playing (the card, its settings, the connection to the music apps).
   - `livecard/nowplaying/youtubemusic/`: YouTube Music only: `YouTubeMusicSupport` (Live card: Now playing support,
     runs in YouTube Music) and `YouTubeLyrics` (YouTube Music's own lyrics, looked up by Maps). Other music apps get
