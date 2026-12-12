@@ -295,6 +295,7 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
   - `livecard/nowplaying/youtubemusic/`: YouTube Music only: `YouTubeMusicSupport` (Live card: Now playing support,
     runs in YouTube Music) and `YouTubeLyrics` (YouTube Music's own lyrics, looked up by Maps).
   - `livecard/nowplaying/spotify/`: Spotify only: `SpotifySupport` (Live card: Now playing support, runs in Spotify).
+- `maps/display/`: Display size (Maps): `DisplaySize`, based on fangkampanat's UI density.
 - `maps/byd/`: BYD GPS stability and BYD navigation voice volume (Maps). `BydCar` says whether the head unit is a
   BYD and which DiLink.
 - `maps/microg/` and `maps/android10/` (patches only): MicroG-RE support and Android 10 support (Maps); `maps/MapsCode.kt`
