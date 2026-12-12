@@ -212,7 +212,7 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
 
 - `assistant/`: Assistant button (Maps).
 - `livecard/`: the Live cards (Maps). Shared by every card: `MapCentre` (Maps' panels, moving the map aside) and
-  `Spring` (motion), `PageDots` (the page indicators) and `PullBar` (the bar beside an open card). The patches: `livecard/LiveCardNowPlayingPatch.kt` (both Now playing patches).
+  `Spring` (motion), `PageDots` (the page indicators), `PullBar` (the bar beside an open card) and `SkipMotion` (the previous / next tonal buttons and their motion). The patches: `livecard/LiveCardNowPlayingPatch.kt` (both Now playing patches).
   - `livecard/nowplaying/`: Live card: Now playing (the card, its settings, the connection to the music apps).
   - `livecard/nowplaying/youtubemusic/`: YouTube Music only: `YouTubeMusicSupport` (Live card: Now playing support,
     runs in YouTube Music) and `YouTubeLyrics` (YouTube Music's own lyrics, looked up by Maps). Other music apps get
