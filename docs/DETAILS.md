@@ -91,7 +91,7 @@ code, patching stops with a "Saved Home and Work" message.
   smaller than 60% of the screen across), and its Re-center button (`recenter_button_container`). If that strip would
   be under a fifth of the map, Maps keeps its own centre (never a strip that leaves Maps' panels out: that put the car
   under them). When anything moves, the card asks Maps to work out its safe area again. Maps' own buttons follow the
-  other (primary) bounds, and Maps' panels have fixed margins, so neither moves. Settings → Morphe BYD Settings → Live card: Now playing →
+  other (primary) bounds, and Maps' panels have fixed margins, so neither moves. Settings → Morphe BYD Settings → Live cards →
   Move the map aside turns it off.
 - In 3D (tilted) view the road can lean a little when the centre moves sideways: Maps keeps the horizon's vanishing
   point in the middle of the screen.
@@ -116,7 +116,8 @@ code, patching stops with a "Saved Home and Work" message.
   it springs back.
   Closing uses a spring without bounce (damping 1), so the card slides into its bar and stops at the edge; opening
   and size changes keep the expressive bounce.
-- Layouts of the large card (Settings → Album art, or a sideways swipe): Background (the picture behind the whole
+- Layouts of the large card (per app: Settings → Live cards → the app → Layouts, and the layout button for this Maps
+  session): Backdrop (the picture behind the whole
   card) or Cover (a square cover in the middle with rounded corners, the music app's icon at the top left as in the
   other layout; the lyrics under it, then the title; the card in the picture's colour). The cover is never under
   112 dp and has 16 dp under it; the large card grows a little for it if needed.
@@ -128,10 +129,10 @@ code, patching stops with a "Saved Home and Work" message.
   layout change is a container transform: going to Background, the cover grows from its place until it covers the
   card with the same crop as the picture behind it, its corners becoming the card's, then fades into that picture;
   going to Cover, the picture shrinks into the cover the same way. Everything else springs to its new place.
-- Page indicators (Material 3 Expressive): dots in the card's padding, so they never cover the lyrics or the title.
-  Horizontal, at the top middle: which layout shows. Vertical, on the card's map-side edge (which gets 6 dp more
-  padding for it): which Live card shows, with the card's icon; it only appears once there are two or more Live
-  cards. Both show when the card opens, is touched or changes layout, and fade away 2.5 seconds later.
+- Page indicator (Material 3 Expressive): a pill of dots at the top middle, in the card's padding, showing which
+  app's card shows; a sideways swipe goes to the next or last one. It only appears with two or more cards (apps with
+  a song, playing or paused, whose card is on in Cards shown), when the card opens, is touched or switches, and fades
+  away 2.5 seconds later.
 
 **Limits**
 
