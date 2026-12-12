@@ -303,6 +303,6 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
   support's code is the separate mapscompat extension in `prebuilt/mapscompat/`.
 - `patchlog/`: Patch log.
 
-Not in folders yet: patches in `files/` (Files by Google) and `music/` (Assistant autoplay; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support), Maps' voice and Home/Work
+Not in folders yet: patches in `files/` (Files by Google) and `music/` (Assistant autoplay; `SpotifyRenamePatch.kt`: Rename Spotify; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support), Maps' voice and Home/Work
 patches at the top; in the extension, `FilesHide`, `FilesUsb`, `AssistantAutoplay`, `VoiceEngine*` and `SavedPlaces`
 at the top.
