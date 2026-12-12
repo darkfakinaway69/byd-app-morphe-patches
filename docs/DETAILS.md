@@ -109,19 +109,24 @@ code, patching stops with a "Saved Home and Work" message.
   it gives a little and springs back.
 - Closed: a 6 x 72 dp bar 20 dp from the screen's edge, in the middle of its height (near black by day, light grey at
   night), in a 72 x 160 dp touch area kept out of Android's back gesture (system gesture exclusion, Android 10+).
-  Pulled 16 dp toward the map (or tapped), the card opens from it, the bar growing into the card (Material 3
-  Expressive springs). The open card has a 6 x 64 dp bar 3 dp beside it on its map side (36 x 112 dp touch area):
-  pulled 64 dp toward the edge, or flung, the card closes to its bar; less, and it springs back.
+  A short pull toward the map (20 dp, or a tap) opens the card at once, the bar growing into the card (Material 3
+  Expressive springs); the bar only comes half the finger's way. The open card has a 6 x 64 dp bar 3 dp beside it on
+  its map side (36 x 112 dp touch area): a 28 dp pull toward the edge, or a fling, closes the card at once; less, and
+  it springs back.
+  Closing uses a spring without bounce (damping 1), so the card slides into its bar and stops at the edge; opening
+  and size changes keep the expressive bounce.
 - Layouts of the large card (Settings → Album art, or a sideways swipe): Background (the picture behind the whole
   card) or Cover (a square cover in the middle with rounded corners, the music app's icon at the top left as in the
   other layout; the lyrics under it, then the title; the card in the picture's colour). The cover is never under
   112 dp and has 16 dp under it; the large card grows a little for it if needed.
-- Lyrics: a box of three lines at 20 sp (two at 18 sp with the cover), the line being sung in bold at its top and the
+- Lyrics: a box of three lines at 20 sp (two with the cover; the same size, so switching layouts never rewraps
+  them or moves the line being sung), the line being sung in bold at its top and the
   next ones dimmer under it, fading at the bottom. A line that wraps takes two of the box's lines.
 - Motion (Material 3 Expressive springs): lyrics on, the room opens (the cover shrinks to make it, the title and the
   rest spring to their places) and the lyrics rise and fade in; off, they fade out fast, then the room closes. A
-  layout change works the same way: the cover grows in from its middle (a little past, then back) or shrinks away,
-  and everything else springs to its new place.
+  layout change is a container transform: going to Background, the cover grows from its place until it covers the
+  card with the same crop as the picture behind it, its corners becoming the card's, then fades into that picture;
+  going to Cover, the picture shrinks into the cover the same way. Everything else springs to its new place.
 - Page indicators (Material 3 Expressive): dots in the card's padding, so they never cover the lyrics or the title.
   Horizontal, at the top middle: which layout shows. Vertical, on the card's map-side edge (which gets 6 dp more
   padding for it): which Live card shows, with the card's icon; it only appears once there are two or more Live
