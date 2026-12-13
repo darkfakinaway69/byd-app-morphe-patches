@@ -228,6 +228,13 @@ Files by Google only lists USB drives on Android 12 and newer, and on older Andr
 card entry. This patch removes that Android 12 check; when Files still finds no USB drive, it falls back to the
 system's mounts.
 
+On Android 10 Files opens the drive through the system's folder access (`content://` links). Files gives such a link
+a real path (the storage's root folder plus the part after `2C93-D70E:`) only for internal storage and the SD card, so
+files on the USB drive had none: installing an APK from the drive failed (the installer got a blank file name) and
+APK icons didn't load. The USB drive's documents now get the drive's root folder too, as SD card documents get theirs:
+reading, opening and installing go by path (Files has legacy storage access on Android 10), writing still goes
+through the folder access.
+
 Files also shows its "USB storage" entry only when Android's USB device list has a mass storage device with a product
 name. On head units the drive is often behind the car's USB hub or listed without a name, so Files hid a drive it had
 found. Now, while a USB drive is mounted, that check returns the drive's name (its label) and the entry shows. The
@@ -235,12 +242,12 @@ found. Now, while a USB drive is mounted, that check returns the drive's name (i
 (`FilesUsb: USB storage entry`).
 
 **Limits.** No eject button (only system apps can unmount a drive): eject it from the car's settings, or unplug it.
-Checked against Files by Google 1.13298.
+Checked against Files by Google 1.13458.
 
 ## Disable Recents (Files by Google)
 
 Browse adds its Recents row as a fragment ("QUICK_ACCESS_FRAGMENT") when it isn't there yet. The patch jumps past
-that, so neither of Recents' designs is added. Off by default. Checked against Files by Google 1.13298.
+that, so neither of Recents' designs is added. Off by default. Checked against Files by Google 1.13458.
 
 ## Disable Safe folder (Files by Google)
 
@@ -249,10 +256,12 @@ that, so neither of Recents' designs is added. Off by default. Checked against F
   drops every add of that card, in both places, keeping the rest of that code as it is.
 - **Settings**: the "Safe folder" row in the Browse section is no longer added.
 - **Menus**: every menu inflate and every `MenuItem.setVisible` in Files goes through the extension (`FilesHide`),
-  which keeps "Move to Safe folder", "Move out of Safe folder" and "Show/Hide Safe folder" hidden.
+  which keeps "Move to Safe folder", "Move out of Safe folder" and "Show/Hide Safe folder" hidden. Files' own menu
+  classes (AndroidX's, inside the app) check too: its menu inflater hides those entries in every menu it inflates
+  (toolbars, popup menus, action modes), and its menu items' `setVisible` never shows them.
 
 Files already in Safe folder are not touched or deleted, but there is no way to open Safe folder any more: move them
-out first. Off by default. Checked against Files by Google 1.13298.
+out first. Off by default. Checked against Files by Google 1.13458.
 
 ## Assistant autoplay (YouTube Music)
 
