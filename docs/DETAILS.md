@@ -217,51 +217,9 @@ below, so Maps calls Android 11 and 12 members directly and uses classes Android
 mapscompat is generated from what Maps 26.11 uses and built outside Gradle (Gradle can't compile `android.*` class
 names): see `prebuilt/mapscompat/HANDOVER.md`; `build.sh` writes `patches/src/main/resources/extensions/mapscompat.mpe`.
 
-## MicroG-RE support (Files by Google)
+## Files by Google
 
-Files by Google stops at start-up without Google Play services. This patch points it at MicroG-RE
-(`app.revanced.android.gms`) instead. The app keeps its own name, so the patched app replaces the original.
-
-## USB drives (Files by Google)
-
-Files by Google only lists USB drives on Android 12 and newer, and on older Android also leaves them out of the SD
-card entry. This patch removes that Android 12 check; when Files still finds no USB drive, it falls back to the
-system's mounts.
-
-On Android 10 Files opens the drive through the system's folder access (`content://` links). Files gives such a link
-a real path (the storage's root folder plus the part after `2C93-D70E:`) only for internal storage and the SD card, so
-files on the USB drive had none: installing an APK from the drive failed (the installer got a blank file name) and
-APK icons didn't load. The USB drive's documents now get the drive's root folder too, as SD card documents get theirs:
-reading, opening and installing go by path (Files has legacy storage access on Android 10), writing still goes
-through the folder access.
-
-Files also shows its "USB storage" entry only when Android's USB device list has a mass storage device with a product
-name. On head units the drive is often behind the car's USB hub or listed without a name, so Files hid a drive it had
-found. Now, while a USB drive is mounted, that check returns the drive's name (its label) and the entry shows. The
-[Patch log](../README.md#patch-log) shows what the USB device list holds (`FilesUsb: USB devices`) and the entry
-(`FilesUsb: USB storage entry`).
-
-**Limits.** No eject button (only system apps can unmount a drive): eject it from the car's settings, or unplug it.
-Checked against Files by Google 1.13458.
-
-## Disable Recents (Files by Google)
-
-Browse adds its Recents row as a fragment ("QUICK_ACCESS_FRAGMENT") when it isn't there yet. The patch jumps past
-that, so neither of Recents' designs is added. Off by default. Checked against Files by Google 1.13458.
-
-## Disable Safe folder (Files by Google)
-
-- **Browse**: Collections builds its list (Favorites, Safe folder) when Browse opens and again each time Files has
-  loaded which collections are shown. The patch finds the Safe folder card's getter where the list is first built and
-  drops every add of that card, in both places, keeping the rest of that code as it is.
-- **Settings**: the "Safe folder" row in the Browse section is no longer added.
-- **Menus**: every menu inflate and every `MenuItem.setVisible` in Files goes through the extension (`FilesHide`),
-  which keeps "Move to Safe folder", "Move out of Safe folder" and "Show/Hide Safe folder" hidden. Files' own menu
-  classes (AndroidX's, inside the app) check too: its menu inflater hides those entries in every menu it inflates
-  (toolbars, popup menus, action modes), and its menu items' `setVisible` never shows them.
-
-Files already in Safe folder are not touched or deleted, but there is no way to open Safe folder any more: move them
-out first. Off by default. Checked against Files by Google 1.13458.
+Moved to [byd-files-google-morphe-patches](https://github.com/darkfakinaway69/byd-files-google-morphe-patches).
 
 ## Assistant autoplay (YouTube Music)
 
@@ -309,11 +267,11 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
 - `maps/display/`: Display size (Maps): `DisplaySize`, based on fangkampanat's UI density.
 - `maps/byd/`: BYD GPS stability and BYD navigation voice volume (Maps). `BydCar` says whether the head unit is a
   BYD and which DiLink.
-- `maps/microg/` and `maps/android10/` (patches only): MicroG-RE support and Android 10 support (Maps); `maps/MapsCode.kt`
+- `maps/microg/` and `maps/android10/` (patches only): MicroG-RE support (with `GmsCoreNames.kt`, Play services' names) and Android 10 support (Maps); `maps/MapsCode.kt`
   holds what Maps' patches share. In the extension, `maps/MapsSupport` is MicroG-RE support's runtime side. Android 10
   support's code is the separate mapscompat extension in `prebuilt/mapscompat/`.
 - `patchlog/`: Patch log.
 
-Not in folders yet: patches in `files/` (Files by Google) and `music/` (Assistant autoplay; `SpotifyRenamePatch.kt`: Rename Spotify; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support), Maps' voice and Home/Work
-patches at the top; in the extension, `FilesHide`, `FilesUsb`, `AssistantAutoplay`, `VoiceEngine*` and `SavedPlaces`
+Not in folders yet: patches in `music/` (Assistant autoplay; `SpotifyRenamePatch.kt`: Rename Spotify; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support), Maps' voice and Home/Work
+patches at the top; in the extension, `AssistantAutoplay`, `VoiceEngine*` and `SavedPlaces`
 at the top.
