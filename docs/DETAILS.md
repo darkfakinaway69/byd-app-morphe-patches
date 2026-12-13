@@ -244,8 +244,9 @@ that, so neither of Recents' designs is added. Off by default. Checked against F
 
 ## Disable Safe folder (Files by Google)
 
-- **Browse**: Collections builds its list (Favorites, Safe folder); the patch drops the Safe folder card from it and
-  keeps the rest of that code as it is.
+- **Browse**: Collections builds its list (Favorites, Safe folder) when Browse opens and again each time Files has
+  loaded which collections are shown. The patch finds the Safe folder card's getter where the list is first built and
+  drops every add of that card, in both places, keeping the rest of that code as it is.
 - **Settings**: the "Safe folder" row in the Browse section is no longer added.
 - **Menus**: every menu inflate and every `MenuItem.setVisible` in Files goes through the extension (`FilesHide`),
   which keeps "Move to Safe folder", "Move out of Safe folder" and "Show/Hide Safe folder" hidden.
