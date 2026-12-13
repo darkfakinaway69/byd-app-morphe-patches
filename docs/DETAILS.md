@@ -219,7 +219,7 @@ names): see `prebuilt/mapscompat/HANDOVER.md`; `build.sh` writes `patches/src/ma
 
 ## Files by Google
 
-Moved to [byd-destroyer-files-google-morphe](https://github.com/darkfakinaway69/byd-destroyer-files-google-morphe).
+Moved to [files-by-google-for-byd-destroyer](https://github.com/darkfakinaway69/files-by-google-for-byd-destroyer).
 
 ## Assistant autoplay (YouTube Music)
 
