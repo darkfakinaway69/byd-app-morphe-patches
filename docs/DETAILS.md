@@ -201,7 +201,9 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
 - On a BYD Destroyer 05 the open doors, hood and trunk are shown on the drawing (they swing open, with an orange edge),
   not in text. The drawing's shape follows the car's own top view in its instrument cluster. With the doors closed the
   middle and rear pillars are black (the front ones are in the paint); they take the paint colour around a side's open
-  doors. An open door shows the seats, goes under the car at its hinge, and the mirror turns with the front one. When
+  doors. An open door shows the seats, goes under the car at its hinge, and the mirror turns with the front one.
+  The wheels are blue, as in the instrument cluster. The drawing keeps room for its open doors and is made smaller rather
+  than reach the tyres' texts. When
   the drawing is turned off or has no tyre readings, they are listed in text as on other cars.
 - The drawing's headlights follow the car (parking lights: the lamps; low or high beam: the light in front too). This
   needs BYD Destroyer Services 1.1.0 or newer (`lights`, API 5); without a reading they are drawn off. Not
