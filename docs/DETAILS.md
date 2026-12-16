@@ -195,11 +195,12 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
 - The litres are worked out: the car reports the fuel in whole percents, of a 48 L tank, so they are right to about half
   a litre.
 - Tyre pressure is in psi with two decimals; the car sends whole kPa. Tyre temperature (°C) shows under it when the car
-  reports it. This needs BYD Destroyer Services 1.1.0 or newer (`tyre_temps`, API 6). Not confirmed on a car yet.
+  reports it. This needs BYD Destroyer Services 1.1.0 or newer (`tyre_temps`, API 6); 1.1.1 or newer puts them on the right tyres.
 - Doors, tyre pressure and the left front window are confirmed on a BYD Destroyer 05, which doesn't report its other
   windows. A tile is left out when the car reports nothing for it.
 - On a BYD Destroyer 05 the open doors, hood and trunk are shown on the drawing (they swing open, with an orange edge),
-  not in text. When the drawing is turned off or has no tyre readings, they are listed in text as on other cars.
+  not in text. With the doors closed the pillars are black, as on the real car; a side's pillars take the paint
+  colour while a door on that side is open. When the drawing is turned off or has no tyre readings, they are listed in text as on other cars.
 - The drawing's headlights follow the car (parking lights: the lamps; low or high beam: the light in front too). This
   needs BYD Destroyer Services 1.1.0 or newer (`lights`, API 5); without a reading they are drawn off. Not
   confirmed on a car yet.
