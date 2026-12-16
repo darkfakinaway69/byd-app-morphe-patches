@@ -207,7 +207,8 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   loader and resources. Only Android's own types cross between the two (`Entry` in the module). If it can't load, the
   card works as without it.
 - After changing the module, run `prebuilt/livecards/build.sh` (needs the Android SDK, platform 37): it writes
-  `patches/src/main/resources/livecards/livecards.bin`, which is committed. The release build doesn't rebuild it.
+  `patches/src/main/resources/livecards/livecards.bin`, which is committed. The release build also rebuilds it and
+  commits the new one.
   The headlights' light in the drawing is a picture, made by `prebuilt/livecards/headlights.py`.
 - Logcat tag: `MapsCarInfo`.
 
