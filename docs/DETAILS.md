@@ -198,6 +198,8 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   reports it. This needs BYD Destroyer Services 1.1.0 or newer (`tyre_temps`, API 6). Not confirmed on a car yet.
 - Doors, tyre pressure and the left front window are confirmed on a BYD Destroyer 05, which doesn't report its other
   windows. A tile is left out when the car reports nothing for it.
+- On a BYD Destroyer 05 the open doors, hood and trunk are shown on the drawing (they swing open, with an orange edge),
+  not in text. When the drawing is turned off or has no tyre readings, they are listed in text as on other cars.
 - The drawing's headlights follow the car (parking lights: the lamps; low or high beam: the light in front too). This
   needs BYD Destroyer Services 1.1.0 or newer (`lights`, API 5); without a reading they are drawn off. Not
   confirmed on a car yet.
