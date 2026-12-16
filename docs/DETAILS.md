@@ -203,11 +203,12 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   middle and rear pillars are black (the front ones are in the paint); they take the paint colour around a side's open
   doors. An open door shows the seats, goes under the car at its hinge, and the mirror turns with the front one.
   The wheels are blue, as in the instrument cluster. The drawing keeps room for its open doors and is made smaller rather
-  than reach the tyres' texts. When
+  than reach the tyres' texts. Its tile is a shade darker than the others, so that the car and its light stand out. When
   the drawing is turned off or has no tyre readings, they are listed in text as on other cars.
-- The drawing's headlights follow the car (parking lights: the lamps; low or high beam: the light in front too). This
+- The drawing's headlights follow the car (parking lights: the strip of the driving light; low or high beam: the light in front too). This
   needs BYD Destroyer Services 1.1.0 or newer (`lights`, API 5); without a reading they are drawn off. Not
-  confirmed on a car yet.
+  confirmed on a car yet. The drawing can blink the turn signals too (`lights`, 4th and 5th value), but BYD Destroyer
+  Services doesn't send them yet: whether the car reports them isn't known.
 - The font is the one Maps' own text uses, as on the music card.
 - It is drawn with Jetpack Compose (Material 3 1.5.0). Compose can't be merged into Maps like the other code: Maps has
   its own, renamed copy, and Compose needs its own resources. So `prebuilt/livecards/` is a small package of its own.
