@@ -185,6 +185,7 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   entering litres stay in that app; the card's open button opens it.
 - No section is ever cut off: scrolling stops where a section starts, and one that doesn't fit whole stays hidden until
   you scroll to it. The car's drawing grows or shrinks a little to fill the card.
+- Fuel use is in km/L, worked out from the L/100 km that BYD Destroyer Services gives.
 - Combined range is the electric and fuel range added up. It shows only when the car reports both.
 - Settings (Morphe BYD Settings → Live cards → Car info): a switch for each kind of information and their order
   (Change order; the small card keeps its own), the fuel in litres (on at first) or percent, and the colour and sunroof of the car's drawing (Cosmos Black without a sunroof at first). They are
