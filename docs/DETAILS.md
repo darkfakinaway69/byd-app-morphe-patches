@@ -194,11 +194,12 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   `car_info_destroyer05_`, so another car added later gets its own.
 - The litres are worked out: the car reports the fuel in whole percents, of a 48 L tank, so they are right to about half
   a litre.
-- Tyre pressure is in psi, without decimals: the car sends whole numbers. Readings of 100 or more are taken as kPa.
+- Tyre pressure is in psi with two decimals; the car sends whole kPa. Tyre temperature (°C) shows under it when the car
+  reports it. This needs BYD Destroyer Services 1.1.0 or newer (`tyre_temps`, API 6). Not confirmed on a car yet.
 - Doors, tyre pressure and the left front window are confirmed on a BYD Destroyer 05, which doesn't report its other
   windows. A tile is left out when the car reports nothing for it.
 - The drawing's headlights follow the car (parking lights: the lamps; low or high beam: the light in front too). This
-  needs BYD Destroyer Services 1.1.0.dev-3 or newer (`lights`, API 5); without a reading they are drawn off. Not
+  needs BYD Destroyer Services 1.1.0 or newer (`lights`, API 5); without a reading they are drawn off. Not
   confirmed on a car yet.
 - The font is the one Maps' own text uses, as on the music card.
 - It is drawn with Jetpack Compose (Material 3 1.5.0). Compose can't be merged into Maps like the other code: Maps has
