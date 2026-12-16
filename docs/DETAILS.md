@@ -207,8 +207,7 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   the drawing is turned off or has no tyre readings, they are listed in text as on other cars.
 - The drawing's headlights follow the car (parking lights: the strip of the driving light; low or high beam: the light in front too). This
   needs BYD Destroyer Services 1.1.0 or newer (`lights`, API 5); without a reading they are drawn off. Not
-  confirmed on a car yet. The drawing can blink the turn signals too (`lights`, 4th and 5th value), but BYD Destroyer
-  Services doesn't send them yet: whether the car reports them isn't known.
+  confirmed on a car yet.
 - The font is the one Maps' own text uses, as on the music card.
 - It is drawn with Jetpack Compose (Material 3 1.5.0). Compose can't be merged into Maps like the other code: Maps has
   its own, renamed copy, and Compose needs its own resources. So `prebuilt/livecards/` is a small package of its own.
