@@ -203,6 +203,8 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   and in text too. The drawing's shape follows the car's own top view in its instrument cluster. With the doors closed the
   middle and rear pillars are black (the front ones are in the paint); they take the paint colour around a side's open
   doors. An open door shows the seats, goes under the car at its hinge, and the mirror turns with the front one.
+  The sunroof is drawn when BYD Destroyer Services (1.3.0 or newer) says the trim has one (the Premium), unless the
+  switch on the settings page was used.
   The wheels are blue, as in the instrument cluster. The drawing keeps room for its open doors and is made smaller rather
   than reach the tyres' texts. Its tile is a shade darker than the others, so that the car and its light stand out.
 - The drawing's headlights follow the car (parking lights: the strip of the driving light; low beam: the light in front too, and the green
