@@ -343,6 +343,8 @@ patch the `.apkm` it saves in Morphe Manager.
 While on, it records everything the app writes to Android's log (including the patches' own messages and crashes)
 into the app's storage, up to about 4 MB (the oldest part is dropped). Nothing is recorded while it is off.
 
+"Last crash" on its screen shows only the newest crash (`LastCrash`), short enough for one photo.
+
 ## Releasing (developer)
 
 Raise `version` in `gradle.properties` and push: GitHub builds and publishes the release, and Morphe Manager offers
