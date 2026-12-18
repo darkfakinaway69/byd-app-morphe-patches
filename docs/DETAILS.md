@@ -131,7 +131,7 @@ code, patching stops with a "Saved Home and Work" message.
   going to Cover, the picture shrinks into the cover the same way. Everything else springs to its new place.
 - Page indicator (Material 3 Expressive): a pill of dots at the top middle, in the card's padding, showing which
   app's card shows; a sideways swipe goes to the next or last one, round and round. It only appears with two or more cards (apps with
-  a song, playing or paused, whose card is on in Cards shown), when the card opens, is touched or switches, and fades
+  a song, playing or paused, whose card is shown), when the card opens, is touched or switches, and fades
   away 2.5 seconds later.
 
 **Limits**
