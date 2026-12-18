@@ -344,6 +344,32 @@ patch the `.apkm` it saves in Morphe Manager.
 - **Assistant autoplay**: lets the BYD Destroyer Assistant connect, as Google Assistant, so songs play in the
   background with no Spotify screen. No other app is let in.
 
+## Spotify Automotive
+
+**Spotify Automotive** is the Spotify made for Android Automotive OS (`com.spotify.music`, **5.7.0.0**, "Spotify
+Media" on APKMirror). It is a different app from the phone Spotify above, and its sign-in (a QR code you scan with your
+phone) keeps working on head units where the phone Spotify's doesn't.
+[Spotify for Android Head Units](https://github.com/romanchukg-cloud/spotify-android-head-units) showed that it runs
+on BYD DiLink and found why it signs out there; the patches below take the same approach, rewritten as Morphe patches
+(none of that project's code is used). That project also gives Spotify Automotive a full car interface; these patches
+don't.
+
+- **Stable sign-in**: Spotify ties its saved login to the device ID, which it reads from Android's `ANDROID_ID`. Head
+  unit firmware that gives a new `ANDROID_ID` (after an update, a settings reset, or at every start) makes Spotify
+  reject the saved login and sign out. The patch keeps the first ID Spotify saw. Spotify also signs out when any of
+  its Android accounts is removed; now only when no Spotify account is left. Logcat tag `SpotifySignIn`.
+- **Head unit launcher**: Spotify Automotive has no app icon (Android Automotive's media centre opens it). The patch
+  adds one: it opens the QR sign-in while signed out and Spotify's settings (account, Jam, sign out) once signed in.
+  It also marks the automotive feature as not required.
+- **Live card: Now playing support** and **Assistant autoplay**: as for the phone Spotify. Spotify Automotive checks
+  callers in its own way (`AutomotiveMediaBrowserService`); the patches let in the patched Maps (as Google Maps) and
+  the BYD Destroyer Assistant (as Google Assistant), and no other app.
+
+**Limits.** Untested in a car. Spotify Automotive has no screen of its own for browsing or the player: start music with
+the BYD Destroyer Assistant (Assistant autoplay), control it on the Live card, the steering wheel buttons, or the
+media controls of a launcher that can show media apps. Spotify may ask for Premium. A new sign-in still needs the QR
+code. Uninstall any other `com.spotify.music` first (a different signature can't be updated).
+
 ## Patch log
 
 While on, it records everything the app writes to Android's log (including the patches' own messages and crashes)
@@ -373,6 +399,7 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
   - `livecard/nowplaying/youtubemusic/`: YouTube Music only: `YouTubeMusicSupport` (Live card: Now playing support,
     runs in YouTube Music) and `YouTubeLyrics` (YouTube Music's own lyrics, looked up by Maps).
   - `livecard/nowplaying/spotify/`: Spotify only: `SpotifySupport` (Live card: Now playing support, runs in Spotify).
+- `spotify/`: Spotify Automotive only: `StableSignIn` (Stable sign-in) and `SpotifyLauncher` (Head unit launcher).
 - `maps/display/`: Display size (Maps): `DisplaySize`, based on fangkampanat's UI density.
 - `maps/byd/`: BYD GPS stability and BYD navigation voice volume (Maps). `BydCar` says whether the head unit is a
   BYD and which DiLink.
@@ -381,6 +408,6 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
   support's code is the separate mapscompat extension in `prebuilt/mapscompat/`.
 - `patchlog/`: Patch log.
 
-Not in folders yet: patches in `music/` (Assistant autoplay; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support), Maps' voice and Home/Work
+Not in folders yet: patches in `music/` (Assistant autoplay; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support; `SpotifyAutomotivePatches.kt`: Stable sign-in and Head unit launcher), Maps' voice and Home/Work
 patches at the top; in the extension, `AssistantAutoplay`, `VoiceEngine*` and `SavedPlaces`
 at the top.
