@@ -370,23 +370,31 @@ may still refuse a sign-in on its servers; this can't be known before trying it.
 From BYD Multi Patcher's direct cluster relay. When Spotify's main process starts, `ClusterRelay` connects to
 Spotify's own player (`SpotifyMediaBrowserService`), follows its media session and sends the title, the state (play,
 pause, stop) and the progress (0–100 %) to BYD's `BYDAutoInstrumentDevice`, with Spotify as the music source (18),
-as BYD's own Spotify did. Spotify's player lets in only the apps on its list; the patch lets Spotify itself in too.
-The BYD instrument permissions are added to the manifest. On a head unit without BYD's instrument API, nothing
+as BYD's own Spotify did. Spotify's player lets in only the apps on its list; the patch lets Spotify itself in too
+(under its original name, `com.spotify.music`, also when cloned). The BYD instrument permissions are added to the
+manifest. On or off in Spotify BYD Settings. On a head unit without BYD's instrument API, nothing
 happens. Logcat tag `SpotifyBydCluster`.
 
-### Interface scale
-
-BYD Multi Patcher rewrites every size in Spotify's resources. Here Spotify gets its own display density instead: the
-head unit's times the scale (100–150 %, 115 % by default), for Spotify only, applied when Spotify's Application and
-activities start. Classic and Compose screens both grow, and the screen-size qualifiers stay, so Spotify keeps its
-large-screen layout. Logcat tag `SpotifyBydScale`.
-
-### Player on the left
+### Player location
 
 From BYD Multi Patcher's left-hand player position. On Spotify's large-screen layout (`large_main.xml`) the empty
-placeholder `display_cutout_placeholder_start` becomes `PlayerLeftLayout`. Once on screen it mirrors Spotify's main
-layout left to right and mirrors each of its panels back around its own centre, before every frame: the player moves
-to the left while everything still reads left to right, and Spotify's own animations are unchanged.
+placeholder `display_cutout_placeholder_start` becomes `PlayerLocation`. With the player on the left (the default), it
+mirrors Spotify's main layout left to right and mirrors each of its panels back around its own centre, before every
+frame: the player moves to the left while everything still reads left to right, and Spotify's own animations are
+unchanged. On the right it leaves Spotify's own layout. A change in Spotify BYD Settings applies at once.
+
+### Spotify BYD Settings
+
+Player location and Song on the instrument cluster have their settings in **Spotify BYD Settings**, a screen of
+Spotify's with its own icon in the head unit's app list (Spotify's own settings are built from Spotify's servers and
+can't take a row). It lists only the patches that were applied. Settings apply at once:
+
+| Setting | Choices | Default |
+|---|---|---|
+| Player location | Left, Right | Left |
+| Song on the instrument cluster | On, Off | On |
+
+Sign-in on head units stays a patch option: it has to be right before you can sign in.
 
 ## Patch log
 
@@ -423,8 +431,9 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
 - `maps/microg/` and `maps/android10/` (patches only): MicroG-RE support (with `GmsCoreNames.kt`, Play services' names) and Android 10 support (Maps); `maps/MapsCode.kt`
   holds what Maps' patches share. In the extension, `maps/MapsSupport` is MicroG-RE support's runtime side. Android 10
   support's code is the separate mapscompat extension in `prebuilt/mapscompat/`.
-- `spotify/`: the Spotify 9.2.14 patches (BYD Multi Patcher): `cluster/` (Song on the instrument cluster), `display/`
-  (Interface scale), `layout/` (Player on the left); Sign-in on head units has no extension code.
+- `spotify/`: the Spotify 9.2.14 patches (BYD Multi Patcher): `cluster/` (Song on the instrument cluster), `layout/`
+  (Player location), `settings/` (Spotify BYD Settings, using the shared `settings/SettingsPage`); Sign-in on head
+  units has no extension code.
 - `patchlog/`: Patch log.
 
 Not in folders yet: patches in `music/` (Assistant autoplay; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support), Maps' voice and Home/Work
