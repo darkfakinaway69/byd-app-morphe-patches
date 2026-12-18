@@ -359,7 +359,9 @@ don't.
   reject the saved login and sign out. The patch keeps the first ID Spotify saw. Spotify also signs out when any of
   its Android accounts is removed; now only when no Spotify account is left. Logcat tag `SpotifySignIn`.
 - **Head unit launcher**: Spotify Automotive has no app icon (Android Automotive's media centre opens it). The patch
-  adds one: it opens the QR sign-in while signed out and Spotify's settings (account, Jam, sign out) once signed in.
+  adds one. Like a media centre, it first connects to Spotify's player, which starts Spotify (the sign-in screen alone
+  keeps loading), and keeps that connection while Spotify runs. Then it opens the QR sign-in Spotify asks for while
+  signed out, and Spotify's settings (account, Jam, sign out) once signed in.
   It also marks the automotive feature as not required.
 - **Package name**: renames the app (`com.spotify.headunit` by default) with its own permissions, content provider
   names and Android account type, so it installs next to another `com.spotify.music`, such as an old Spotify that
