@@ -365,7 +365,7 @@ patch replaces its value:
 BYD Multi Patcher fixed sign-in for Spotify 9.1.78 the same way, by changing one sign-in setting (email codes). Spotify
 may still refuse a sign-in on its servers; this can't be known before trying it.
 
-### Song on the instrument cluster
+### Song on the BYD instrument cluster
 
 From BYD Multi Patcher's direct cluster relay. When Spotify's main process starts, `ClusterRelay` connects to
 Spotify's own player (`SpotifyMediaBrowserService`), follows its media session and sends the title, the state (play,
@@ -385,14 +385,14 @@ unchanged. On the right it leaves Spotify's own layout. A change in Spotify BYD 
 
 ### Spotify BYD Settings
 
-Player location and Song on the instrument cluster have their settings in **Spotify BYD Settings**, a screen of
+Player location and Song on the BYD instrument cluster have their settings in **Spotify BYD Settings**, a screen of
 Spotify's with its own icon in the head unit's app list (Spotify's own settings are built from Spotify's servers and
 can't take a row). It lists only the patches that were applied. Settings apply at once:
 
 | Setting | Choices | Default |
 |---|---|---|
 | Player location | Left, Right | Left |
-| Song on the instrument cluster | On, Off | On |
+| Song on the BYD instrument cluster | On, Off | On |
 
 Sign-in on head units stays a patch option: it has to be right before you can sign in.
 
@@ -431,7 +431,7 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
 - `maps/microg/` and `maps/android10/` (patches only): MicroG-RE support (with `GmsCoreNames.kt`, Play services' names) and Android 10 support (Maps); `maps/MapsCode.kt`
   holds what Maps' patches share. In the extension, `maps/MapsSupport` is MicroG-RE support's runtime side. Android 10
   support's code is the separate mapscompat extension in `prebuilt/mapscompat/`.
-- `spotify/`: the Spotify 9.2.14 patches (BYD Multi Patcher): `cluster/` (Song on the instrument cluster), `layout/`
+- `spotify/`: the Spotify 9.2.14 patches (BYD Multi Patcher): `cluster/` (Song on the BYD instrument cluster), `layout/`
   (Player location), `settings/` (Spotify BYD Settings, using the shared `settings/SettingsPage`); Sign-in on head
   units has no extension code.
 - `patchlog/`: Patch log.
