@@ -344,6 +344,50 @@ patch the `.apkm` it saves in Morphe Manager.
 - **Assistant autoplay**: lets the BYD Destroyer Assistant connect, as Google Assistant, so songs play in the
   background with no Spotify screen. No other app is let in.
 
+## Spotify 9.2.14 (BYD Multi Patcher)
+
+Spotify **9.2.14.22** (`com.spotify.music`, APKM), with patches based on [BYD Multi Patcher](https://github.com/AR-D-R/BYD-Multi-Patcher)
+(MIT; see NOTICE). Use Morphe's own **Clone app** to install it next to another Spotify. **Live card: Now playing
+support** and **Assistant autoplay** work with it too.
+
+### Sign-in on head units (experimental)
+
+Spotify decides how sign-in works from its remote configuration (`android-feature-login:…`), read by name. A head unit
+has no Google Play services, and a patched (re-signed, maybe renamed) Spotify is not the app Google's reCAPTCHA and
+Credential Manager know, so those steps can fail or never answer. After Spotify reads each of these settings, the
+patch replaces its value:
+
+- **No reCAPTCHA** (option, on): `enable_recaptcha_sdk`, `_sdk_v2`, `_email_login`, `_email_otp_login`,
+  `_google_login`, `_magiclink_login`, `_magiclink_generation` off; `enable_recaptcha_non_blocking_all_auth` on.
+- **No Google sign-in services** (option, on): `disable_credential_manager` on; `enable_credential_manager_google_sign_in`,
+  `enable_passkeys_authentication`, `enable_restore_credentials_retrieval` and `_enrollment` off.
+
+BYD Multi Patcher fixed sign-in for Spotify 9.1.78 the same way, by changing one sign-in setting (email codes). Spotify
+may still refuse a sign-in on its servers; this can't be known before trying it.
+
+### Song on the instrument cluster
+
+From BYD Multi Patcher's direct cluster relay. When Spotify's main process starts, `ClusterRelay` connects to
+Spotify's own player (`SpotifyMediaBrowserService`), follows its media session and sends the title, the state (play,
+pause, stop) and the progress (0–100 %) to BYD's `BYDAutoInstrumentDevice`, with Spotify as the music source (18),
+as BYD's own Spotify did. Spotify's player lets in only the apps on its list; the patch lets Spotify itself in too.
+The BYD instrument permissions are added to the manifest. On a head unit without BYD's instrument API, nothing
+happens. Logcat tag `SpotifyBydCluster`.
+
+### Interface scale
+
+BYD Multi Patcher rewrites every size in Spotify's resources. Here Spotify gets its own display density instead: the
+head unit's times the scale (100–150 %, 115 % by default), for Spotify only, applied when Spotify's Application and
+activities start. Classic and Compose screens both grow, and the screen-size qualifiers stay, so Spotify keeps its
+large-screen layout. Logcat tag `SpotifyBydScale`.
+
+### Player on the left
+
+From BYD Multi Patcher's left-hand player position. On Spotify's large-screen layout (`large_main.xml`) the empty
+placeholder `display_cutout_placeholder_start` becomes `PlayerLeftLayout`. Once on screen it mirrors Spotify's main
+layout left to right and mirrors each of its panels back around its own centre, before every frame: the player moves
+to the left while everything still reads left to right, and Spotify's own animations are unchanged.
+
 ## Patch log
 
 While on, it records everything the app writes to Android's log (including the patches' own messages and crashes)
@@ -379,6 +423,8 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
 - `maps/microg/` and `maps/android10/` (patches only): MicroG-RE support (with `GmsCoreNames.kt`, Play services' names) and Android 10 support (Maps); `maps/MapsCode.kt`
   holds what Maps' patches share. In the extension, `maps/MapsSupport` is MicroG-RE support's runtime side. Android 10
   support's code is the separate mapscompat extension in `prebuilt/mapscompat/`.
+- `spotify/`: the Spotify 9.2.14 patches (BYD Multi Patcher): `cluster/` (Song on the instrument cluster), `display/`
+  (Interface scale), `layout/` (Player on the left); Sign-in on head units has no extension code.
 - `patchlog/`: Patch log.
 
 Not in folders yet: patches in `music/` (Assistant autoplay; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support), Maps' voice and Home/Work
