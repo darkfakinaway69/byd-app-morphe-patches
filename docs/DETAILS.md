@@ -116,7 +116,7 @@ code, patching stops with a "Saved Home and Work" message.
   it springs back.
   Closing uses a spring without bounce (damping 1), so the card slides into its bar and stops at the edge; opening
   and size changes keep the expressive bounce.
-- Layouts of the large card (per app: Settings → Live cards → the app → Layouts, and the layout button for this Maps
+- Layouts of the large card (per app: Morphe BYD Settings → Live cards → the app, and the layout button for this Maps
   session): Backdrop (the picture behind the whole
   card) or Cover (a square cover in the middle with rounded corners, the music app's icon at the top left as in the
   other layout; the lyrics under it, then the title; the card in the picture's colour). The cover is never under
@@ -156,16 +156,19 @@ code, patching stops with a "Saved Home and Work" message.
 - Lyrics: Morphe's **Third-party lyrics** in YouTube Music when it has them, else YouTube Music's own. Spotify sends no
   lyrics: the card shows the song's picture instead.
 
-**Settings → Morphe BYD Settings → Live cards** (in Maps)
+**Settings → Morphe BYD Settings** (in Maps) is one page in groups: Voice, Live cards, GPS and Display (only the groups
+of the patches in this Maps). Switches are right on it; choices and longer lists open one page at most (owner, 2026-12-18).
+
+**Morphe BYD Settings → Live cards**
 
 | Setting | Default | |
 |---|---|---|
 | Cards shown | None | Which apps' cards may appear. Maps only looks for, and connects to, the apps turned on here. |
-| Cards shown → Order | YouTube Music, Spotify, Car info | Which card comes after which when you swipe. |
-| Card size | Small and large | Which sizes a tap on the card switches between. |
+| Cards shown: Order (same page) | YouTube Music, Spotify, Car info | Which card comes after which when you swipe. |
+| Card size | Small and large | Small and large, small only or large only. |
 | Tap to change size | On | Off: a tap on the card never changes its size. |
 | Move the map aside | On | The map moves so the car stays in view beside the open card. |
-| Layouts (per app) | Backdrop and Cover, opens in Backdrop | Which layouts the layout button switches between, and the one the card opens in. |
+| Layouts (on the app's page) | Backdrop and Cover, opens in Backdrop | Which layouts the layout button switches between, and the one the card opens in. |
 | Lyrics (YouTube Music) | Best available | Third-party lyrics, else YouTube Music's; or only one of them. |
 
 **Patch options:** **Lyrics** (on; off removes lyrics and the lyrics button) and **Music apps** (empty: YouTube Music
