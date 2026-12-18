@@ -347,8 +347,16 @@ patch the `.apkm` it saves in Morphe Manager.
 ## Spotify 9.2.14 (BYD Multi Patcher)
 
 Spotify **9.2.14.22** (`com.spotify.music`, APKM), with patches based on [BYD Multi Patcher](https://github.com/AR-D-R/BYD-Multi-Patcher)
-(MIT; see NOTICE). Use Morphe's own **Clone app** to install it next to another Spotify. **Live card: Now playing
+(MIT; see NOTICE). Rename it with **Package name** (or Morphe's own **Clone app**, not both) to install it next to another Spotify. **Live card: Now playing
 support** and **Assistant autoplay** work with it too.
+
+### Package name
+
+Morphe's own **Clone app** for this Spotify, so no second patch source is needed: the same renaming, the same default
+(`.morphe` appended: `com.spotify.music.morphe`) and the same options. **Update permissions** (on) renames the app's
+own permissions, and **Update providers** (on) its content provider names (also those set in its strings), so it
+installs next to another Spotify. It runs last, after the other patches. Keep the name starting with `com.spotify.`
+so Maps' Live card finds it. Use it or Clone app, not both.
 
 ### Sign-in on head units (experimental)
 
