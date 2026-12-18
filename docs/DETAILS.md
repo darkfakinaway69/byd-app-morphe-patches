@@ -361,6 +361,10 @@ don't.
 - **Head unit launcher**: Spotify Automotive has no app icon (Android Automotive's media centre opens it). The patch
   adds one: it opens the QR sign-in while signed out and Spotify's settings (account, Jam, sign out) once signed in.
   It also marks the automotive feature as not required.
+- **Package name**: renames the app (`com.spotify.headunit` by default) with its own permissions, content provider
+  names and Android account type, so it installs next to another `com.spotify.music`, such as an old Spotify that
+  came with the car. Choose `com.spotify.music` to keep the original name. Keep the name starting with `com.spotify.`
+  so Maps' Live card finds it; Maps prefers Spotify Automotive over another Spotify (re-patch Maps for that).
 - **Live card: Now playing support** and **Assistant autoplay**: as for the phone Spotify. Spotify Automotive checks
   callers in its own way (`AutomotiveMediaBrowserService`); the patches let in the patched Maps (as Google Maps) and
   the BYD Destroyer Assistant (as Google Assistant), and no other app.
@@ -368,7 +372,8 @@ don't.
 **Limits.** Untested in a car. Spotify Automotive has no screen of its own for browsing or the player: start music with
 the BYD Destroyer Assistant (Assistant autoplay), control it on the Live card, the steering wheel buttons, or the
 media controls of a launcher that can show media apps. Spotify may ask for Premium. A new sign-in still needs the QR
-code. Uninstall any other `com.spotify.music` first (a different signature can't be updated).
+code. Without **Package name**, uninstall any other `com.spotify.music` first (a different signature can't be
+updated). Spotify's servers may treat a renamed app differently: if sign-in fails renamed, say so in an issue.
 
 ## Patch log
 
@@ -408,6 +413,6 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
   support's code is the separate mapscompat extension in `prebuilt/mapscompat/`.
 - `patchlog/`: Patch log.
 
-Not in folders yet: patches in `music/` (Assistant autoplay; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support; `SpotifyAutomotivePatches.kt`: Stable sign-in and Head unit launcher), Maps' voice and Home/Work
+Not in folders yet: patches in `music/` (Assistant autoplay; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support; `SpotifyAutomotivePatches.kt`: Stable sign-in, Head unit launcher and Package name), Maps' voice and Home/Work
 patches at the top; in the extension, `AssistantAutoplay`, `VoiceEngine*` and `SavedPlaces`
 at the top.
