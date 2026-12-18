@@ -156,15 +156,17 @@ code, patching stops with a "Saved Home and Work" message.
 - Lyrics: Morphe's **Third-party lyrics** in YouTube Music when it has them, else YouTube Music's own. Spotify sends no
   lyrics: the card shows the song's picture instead.
 
-**Settings → Morphe BYD Settings** (in Maps) is one page in groups: Voice, Live cards, GPS and Display (only the groups
-of the patches in this Maps). Switches are right on it; choices and longer lists open one page at most (owner, 2026-12-18).
+**Settings → Morphe BYD Settings** (in Maps) lists Voice, Live cards, GPS and Display (only those of the patches in this
+Maps), each on a page of its own with its settings in rounded groups and choices as buttons side by side, like BYD
+Destroyer Assistant's settings (owner, 2026-12-18). Live cards: the cards in their swipe order (arrows), each opening its
+page with "Show this card", its layout and lyrics.
 
 **Morphe BYD Settings → Live cards**
 
 | Setting | Default | |
 |---|---|---|
-| Cards shown | None | Which apps' cards may appear. Maps only looks for, and connects to, the apps turned on here. |
-| Cards shown: Order (same page) | YouTube Music, Spotify, Car info | Which card comes after which when you swipe. |
+| Cards → the card → Show this card | Off | Which cards may appear. Maps only looks for, and connects to, the apps turned on. |
+| Cards (arrows) | YouTube Music, Spotify, Car info | Which card comes after which when you swipe. |
 | Card size | Small and large | Small and large, small only or large only. |
 | Tap to change size | On | Off: a tap on the card never changes its size. |
 | Move the map aside | On | The map moves so the car stays in view beside the open card. |
@@ -180,7 +182,7 @@ com.spotify.musia`).
 A page of the Live card, after the music apps' pages until you change the order; the card around it (its place, sizes, closing, the map moving
 aside) is Now playing's, so selecting this patch applies that one too. Without a song the card shows Car info alone.
 
-- On or off: Morphe BYD Settings → Live cards → Cards shown → Car info. Off at first, like the music cards. With it on,
+- On or off: Morphe BYD Settings → Live cards → Car info → Show this card. Off at first, like the music cards. With it on,
   the small card can be swiped sideways too. The page you left stays in front the next time.
 - The data comes from the BYD Destroyer Services app (its content provider `com.overlay.byd.destroyer.services.car`,
   method `get_car_info`, API 4). It is only read, off the main thread, every 2 seconds and only while the page is open on
@@ -190,7 +192,7 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   you scroll to it. The car's drawing grows or shrinks a little to fill the card.
 - Fuel use is in km/L, worked out from the L/100 km that BYD Destroyer Services gives.
 - Combined range is the electric and fuel range added up. It shows only when the car reports both.
-- Settings (Morphe BYD Settings → Live cards → Car info): a switch for each kind of information and their order
+- Settings (Morphe BYD Settings → Live cards → Car info → What it shows): a switch for each kind of information and their order
   (Change order; the small card keeps its own), the fuel in litres (on at first) or percent, and the colour and sunroof of the car's drawing (Cosmos Black without a sunroof at first). They are
   for the BYD Destroyer 05 only: the page and the card use them when the BYD Destroyer Services app says the car is one
   (`info`, `car_model`). Another car gets every part, the fuel in percent and the tyres without a drawing. What belongs to
