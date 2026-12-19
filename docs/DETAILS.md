@@ -91,7 +91,7 @@ code, patching stops with a "Saved Home and Work" message.
   smaller than 60% of the screen across), and its Re-center button (`recenter_button_container`). If that strip would
   be under a fifth of the map, Maps keeps its own centre (never a strip that leaves Maps' panels out: that put the car
   under them). When anything moves, the card asks Maps to work out its safe area again. Maps' own buttons follow the
-  other (primary) bounds, and Maps' panels have fixed margins, so neither moves. Settings → Morphe BYD Settings → Live cards →
+  other (primary) bounds, and Maps' panels have fixed margins, so neither moves. Settings → BYD Settings → Live cards →
   Move the map aside turns it off.
 - In 3D (tilted) view the road can lean a little when the centre moves sideways: Maps keeps the horizon's vanishing
   point in the middle of the screen.
@@ -116,7 +116,7 @@ code, patching stops with a "Saved Home and Work" message.
   it springs back.
   Closing uses a spring without bounce (damping 1), so the card slides into its bar and stops at the edge; opening
   and size changes keep the expressive bounce.
-- Layouts of the large card (per app: Morphe BYD Settings → Live cards → the app, and the layout button for this Maps
+- Layouts of the large card (per app: BYD Settings → Live cards → the app, and the layout button for this Maps
   session): Backdrop (the picture behind the whole
   card) or Cover (a square cover in the middle with rounded corners, the music app's icon at the top left as in the
   other layout; the lyrics under it, then the title; the card in the picture's colour). The cover is never under
@@ -156,12 +156,12 @@ code, patching stops with a "Saved Home and Work" message.
 - Lyrics: Morphe's **Third-party lyrics** in YouTube Music when it has them, else YouTube Music's own. Spotify sends no
   lyrics: the card shows the song's picture instead.
 
-**Settings → Morphe BYD Settings** (in Maps) lists Voice, Live cards, GPS and Display (only those of the patches in this
+**Settings → BYD Settings** (in Maps) lists Voice, Live cards, GPS and Display (only those of the patches in this
 Maps), each on a page of its own with its settings in rounded groups and choices as buttons side by side, like BYD
 Destroyer Assistant's settings (owner, 2026-12-18). Live cards: the cards in their swipe order (arrows), each opening its
 page with "Show this card", its layout and lyrics.
 
-**Morphe BYD Settings → Live cards**
+**BYD Settings → Live cards**
 
 | Setting | Default | |
 |---|---|---|
@@ -182,7 +182,7 @@ com.spotify.musia`).
 A page of the Live card, after the music apps' pages until you change the order; the card around it (its place, sizes, closing, the map moving
 aside) is Now playing's, so selecting this patch applies that one too. Without a song the card shows Car info alone.
 
-- On or off: Morphe BYD Settings → Live cards → Car info → Show this card. Off at first, like the music cards. With it on,
+- On or off: BYD Settings → Live cards → Car info → Show this card. Off at first, like the music cards. With it on,
   the small card can be swiped sideways too. The page you left stays in front the next time.
 - The data comes from the BYD Destroyer Services app (its content provider `com.overlay.byd.destroyer.services.car`,
   method `get_car_info`, API 4). It is only read, off the main thread, every 2 seconds and only while the page is open on
@@ -192,7 +192,7 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   you scroll to it. The car's drawing grows or shrinks a little to fill the card.
 - Fuel use is in km/L, worked out from the L/100 km that BYD Destroyer Services gives.
 - Combined range is the electric and fuel range added up. It shows only when the car reports both.
-- Settings (Morphe BYD Settings → Live cards → Car info → What it shows): a switch for each kind of information and their order
+- Settings (BYD Settings → Live cards → Car info → What it shows): a switch for each kind of information and their order
   (Change order; the small card keeps its own), the fuel in litres (on at first) or percent, and the colour and sunroof of the car's drawing (Cosmos Black without a sunroof at first). They are
   for the BYD Destroyer 05 only: the page and the card use them when the BYD Destroyer Services app says the car is one
   (`info`, `car_model`). Another car gets every part, the fuel in percent and the tyres without a drawing. What belongs to
@@ -258,7 +258,7 @@ one or the other.
 ## Display size (Google Maps Automotive)
 
 Based on fangkampanat's **UI density**. Maps gets its own display density, for Maps only: other apps and the system
-keep theirs. A lower density makes Maps' text and buttons smaller and gives the map more room. **Morphe BYD Settings →
+keep theirs. A lower density makes Maps' text and buttons smaller and gives the map more room. **BYD Settings →
 Display size**: **System**, **200 dpi**, **180 dpi** or **160 dpi** (Maps restarts). With nothing chosen: 200 dpi on a
 1920x1080 screen at 240 dpi (the BYD Dolphin's), the system's size elsewhere.
 
@@ -423,7 +423,7 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
 `extensions/extension/src/main/java/app/mapsvoice/extension/`. Folders, in both:
 
 - `assistant/`: Assistant button (Maps) and `SpotifyAutoplay` (Assistant autoplay, runs in Spotify).
-- `settings/`: Morphe BYD Settings: `BydSettings` (the one row in Maps' Settings and its list) and `SettingsPage` (the
+- `settings/`: BYD Settings: `BydSettings` (the one row in Maps' Settings and its list) and `SettingsPage` (the
   panels, light or dark as the system is set). The patch side: `settings/BydSettingsRow.kt` (adds the row once, from
   whichever selected patch has settings).
 - `livecard/`: the Live cards (Maps). Shared by every card: `MapCentre` (Maps' panels, moving the map aside) and
