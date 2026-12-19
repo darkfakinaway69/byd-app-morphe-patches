@@ -61,16 +61,15 @@ code, patching stops with a "Saved Home and Work" message.
   for Google's Gemini as before and shows the old mic. If patching stops with "unexpected Gemini check", Maps' code
   has changed.
 
-## Live card: Now playing (Google Maps Automotive) and its support patch (YouTube Music)
+## Live card: Now playing (Google Maps Automotive)
 
 **How it works**
 
 - Maps connects to the music apps' players the way Android Auto does (their media browser service) while Maps is on
   screen, and lets them go 10 seconds after Maps leaves the screen. With several apps in the "Music apps" option it
   connects to each and shows the one that started playing last (paused, the one shown stays).
-- YouTube Music only accepts apps on its allowlist. Google's Maps is on it by Google's signature, which a patched Maps
-  no longer has, so "Live card: Now playing support" accepts Maps again (hook: the start of
-  `AllowlistManager.isAllowlistedForMediaBrowser`).
+- The music apps need **Live card: Now playing support** from [spotify-for-byd-destroyer](https://github.com/darkfakinaway69/spotify-for-byd-destroyer) (until 1.2.8 it
+  was here): it lets Maps into their players and puts their lyrics in their media session's extras.
 - Lyrics, first choice: YouTube Music copies the lyrics Morphe's Third-party lyrics found (every line and its time,
   with your provider choice) and which line is being sung (with your lyrics offset) into its media session's extras,
   about five times a second while a song plays.
@@ -143,6 +142,14 @@ code, patching stops with a "Saved Home and Work" message.
 - If the card never shows, turn on [Patch log](../README.md#patch-log) and look for `MapsNowPlaying` (for
   example "refused the connection": YouTube Music was not patched with Live card: Now playing support).
 
+**Which apps count as YouTube Music and Spotify** (the same way as BYD Destroyer Assistant finds Spotify):
+
+- Spotify: `com.spotify.music`, `app.morphe.spotify.music`, `com.spotify.music.morphe`, `com.spotify.musia`, any
+  other `com.spotify.*` or `*.spotify.music`, or any app whose player is Spotify's (fully renamed copies).
+- YouTube Music: `com.google.android.apps.youtube.music`, `app.morphe.android.apps.youtube.music`,
+  `app.revanced.android.apps.youtube.music`, any other name with `youtube.music`, or any app whose player is YouTube
+  Music's.
+
 **Using the card**
 
 - **Tap** it to switch between large and small (Card size picks the sizes; Tap to change size turns tapping off).
@@ -166,6 +173,7 @@ page with "Show this card", its layout and lyrics.
 | Setting | Default | |
 |---|---|---|
 | Cards → the card → Show this card | Off | Which cards may appear. Maps only looks for, and connects to, the apps turned on. |
+| Cards → the card → App | Automatic | With several copies of YouTube Music or Spotify installed: which one the card uses, each listed with its package name. Automatic: a renamed (patched) copy before the original, the newest version first. With one copy it is only shown. |
 | Cards (arrows) | YouTube Music, Spotify, Car info | Which card comes after which when you swipe. |
 | Card size | Small and large | Small and large, small only or large only. |
 | Tap to change size | On | Off: a tap on the card never changes its size. |
@@ -253,8 +261,12 @@ hybrids (DM-i, such as the BYD Destroyer 05). Only Maps' own screens and element
 - **Hybrid, battery on arrival**: Maps' figure assumes the battery is the car's only power, so on a hybrid it counts down
   far below 0%. Every battery-on-arrival percentage Maps shows (guidance card, stops, search and place rows) comes from
   one value (BatteryOnArrivalInfo); at the end of its constructor the text passes through `HybridBattery.arrivalText`:
-  Maps' figure, but never below the level the car keeps (15 to 50%, 25% at first), or below the battery now when that is
-  already lower. Sentences such as "Arrive with 79%" don't go through this value and stay Maps'.
+  Maps' figure, but never below the level the car keeps, or below the battery now when that is already lower. Sentences
+  such as "Arrive with 79%" don't go through this value and stay Maps'.
+- **The level the car keeps** follows the car's energy mode. In **Save** (the driver sets a level in the car) it is the
+  car's own level, read from BYD Destroyer Services (API 10: `drive_mode` "keep" and `battery_hold`). In **Auto** (the
+  car's own choice), or with an older Services, it is the level chosen in BYD Settings → Battery (15 to 50%, 25% at
+  first), until drive logs show what Auto keeps. Not yet checked while driving.
 - **Hybrid, charging stops**: Maps adds charging stops by itself on a route longer than the battery, when one Google flag
   is on. The flag's getter passes its value through `HybridBattery.daisyChain`: with **Don't add** (the default) it is
   off, Google's own state without automatic stops; chargers can still be searched and added.
@@ -349,37 +361,11 @@ names): see `prebuilt/mapscompat/HANDOVER.md`; `build.sh` writes `patches/src/ma
 
 Moved to [files-by-google-for-byd-destroyer](https://github.com/darkfakinaway69/files-by-google-for-byd-destroyer).
 
-## Assistant autoplay (YouTube Music)
+## YouTube Music and Spotify
 
-**Why it's needed.** Apps ask a music app to play something with a "play from search" request. YouTube Music only
-plays the song itself for Google's own apps (Google Assistant, Android Auto); for every other app it opens the search.
-
-**How it works**
-
-- **Background play (main way):** YouTube Music's player only lets apps on its allowlist connect. The patch adds the
-  BYD Destroyer Assistant to that list, so it connects to the player and asks for the song directly. Nothing opens on
-  screen (hook: the start of `AllowlistManager.isAllowlistedForMediaBrowser`).
-- **Backup:** the assistant sends a "play from search" request with `AUTOPLAY` and `BACKGROUND`. The patch plays the
-  top result from inside YouTube Music, skips the search page, and moves YouTube Music's screen to the back once the
-  song plays.
-- If the player can't be reached at all, YouTube Music opens the search as before.
-
-**Limits.** Needs a recent BYD Destroyer Assistant. In the backup way, YouTube Music shows for about a second.
-
-## Spotify 9.2.14
-
-Spotify **9.2.14.22** (`com.spotify.music`, APKM) has its own patches in
-[spotify-for-byd-destroyer](https://github.com/darkfakinaway69/spotify-for-byd-destroyer) (package name, sign-in, the
-BYD instrument cluster, player location). **Live card: Now playing support** and **Assistant autoplay** stay here and
-work with it, also renamed. Spotify 9.2 no longer serves Google Maps, so Maps connects to it as Waze, a navigation app
-on its list; the Assistant still connects as the Google app.
-
-**Lyrics.** With Spotify 9.2.14, **Live card: Now playing support** also passes Spotify's own lyrics to the card.
-Once Maps has connected, `SpotifyLyrics` (in Spotify) asks Spotify's lyrics service for the song playing, the one
-Spotify's lyrics screen uses (`color-lyrics/v3/track/…`, made the way Spotify makes it, so Spotify's own sign-in
-applies), and puts the lines, their start times and the line being sung into the extras of Spotify's media session,
-under the same keys as YouTube Music's lyrics. Spotify's own `setExtras` calls keep them. Only while Maps is connected;
-nothing leaves Spotify except Spotify's own request. Logcat tag `MapsNowPlaying` ("Spotify lyrics: …").
+Their patches, **Live card: Now playing support** and **Assistant autoplay** included, are in
+[spotify-for-byd-destroyer](https://github.com/darkfakinaway69/spotify-for-byd-destroyer) (until 1.2.8 those two were here). The Live card in Maps works with them under any
+package name.
 
 ## Patch log
 
@@ -399,17 +385,15 @@ the update.
 Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to the apps:
 `extensions/extension/src/main/java/app/mapsvoice/extension/`. Folders, in both:
 
-- `assistant/`: Assistant button (Maps) and `SpotifyAutoplay` (Assistant autoplay, runs in Spotify).
+- `assistant/`: Assistant button (Maps).
 - `settings/`: BYD Settings: `BydSettings` (the one row in Maps' Settings and its list) and `SettingsPage` (the
   panels, light or dark as the system is set). The patch side: `settings/BydSettingsRow.kt` (adds the row once, from
   whichever selected patch has settings).
 - `livecard/`: the Live cards (Maps). Shared by every card: `MapCentre` (Maps' panels, moving the map aside) and
-  `Spring` (motion), `PageDots` (the page indicators), `Order` (the orders chosen in the settings), `PullBar` (the bar beside an open card) and `SkipMotion` (the previous / next buttons' press animation). The patches: `livecard/LiveCardNowPlayingPatch.kt` (both Now playing patches).
+  `Spring` (motion), `PageDots` (the page indicators), `Order` (the orders chosen in the settings), `PullBar` (the bar beside an open card) and `SkipMotion` (the previous / next buttons' press animation). The patches: `livecard/LiveCardNowPlayingPatch.kt`.
   - `livecard/carinfo/`: Live card: Car info (the page's readings, its settings and the loader of its Compose module).
   - `livecard/nowplaying/`: Live card: Now playing (the card, its settings, the connection to the music apps).
-  - `livecard/nowplaying/youtubemusic/`: YouTube Music only: `YouTubeMusicSupport` (Live card: Now playing support,
-    runs in YouTube Music) and `YouTubeLyrics` (YouTube Music's own lyrics, looked up by Maps).
-  - `livecard/nowplaying/spotify/`: Spotify only: `SpotifySupport` (Live card: Now playing support, runs in Spotify).
+  - `livecard/nowplaying/youtubemusic/`: `YouTubeLyrics` (YouTube Music's own lyrics, looked up by Maps).
 - `maps/display/`: Display size (Maps): `DisplaySize`, based on fangkampanat's UI density.
 - `maps/byd/`: BYD GPS stability and BYD navigation voice volume (Maps). `BydCar` says whether the head unit is a
   BYD and which DiLink.
@@ -418,6 +402,6 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
   support's code is the separate mapscompat extension in `prebuilt/mapscompat/`.
 - `patchlog/`: Patch log.
 
-Not in folders yet: patches in `music/` (Assistant autoplay; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support), Maps' voice and Home/Work
-patches at the top; in the extension, `AssistantAutoplay`, `VoiceEngine*` and `SavedPlaces`
+Not in folders yet: Maps' voice and Home/Work
+patches at the top; in the extension, `VoiceEngine*` and `SavedPlaces`
 at the top.
