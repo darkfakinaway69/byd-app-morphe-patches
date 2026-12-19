@@ -175,7 +175,7 @@ page with "Show this card", its layout and lyrics.
 
 **Patch options:** **Lyrics** (on; off removes lyrics and the lyrics button) and **Music apps** (empty: YouTube Music
 and Spotify; otherwise package names separated by commas, such as `com.google.android.apps.youtube.music,
-com.spotify.musia`).
+com.spotify.music.morphe`).
 
 ## Live card: Car info (Google Maps Automotive)
 
@@ -331,18 +331,6 @@ plays the song itself for Google's own apps (Google Assistant, Android Auto); fo
 - If the player can't be reached at all, YouTube Music opens the search as before.
 
 **Limits.** Needs a recent BYD Destroyer Assistant. In the backup way, YouTube Music shows for about a second.
-
-## Spotify (BYD Multi Patcher)
-
-Only Spotify as patched for BYD head units by [BYD Multi Patcher](https://github.com/AR-D-R/BYD-Multi-Patcher)
-(`com.spotify.musia`, **9.1.82.2161** or **8.9.76.538**) is supported: patch Spotify in BYD Multi Patcher first, then
-patch the `.apkm` it saves in Morphe Manager.
-
-- **Live card: Now playing support**: Spotify only lets apps on its own list connect to its player, checked by name
-  and signature. Google Maps is on it, but a patched Maps has another name and signature, so Spotify ignored it. The
-  patch lets the patched Maps in, as Google Maps; no other app is let in.
-- **Assistant autoplay**: lets the BYD Destroyer Assistant connect, as Google Assistant, so songs play in the
-  background with no Spotify screen. No other app is let in.
 
 ## Spotify 9.2.14
 
