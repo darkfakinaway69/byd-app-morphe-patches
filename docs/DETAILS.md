@@ -237,12 +237,17 @@ the battery down for the whole route, so on a hybrid it can go far below 0%. A h
 it reaches the level the car keeps in hybrid mode, the engine takes over and holds it there.
 
 - Every battery-on-arrival percentage Maps shows (guidance card, stops, search and place rows) comes from one value
-  (BatteryOnArrivalInfo); the patch passes its text through `HybridBattery.arrivalText`.
+  (BatteryOnArrivalInfo); the patch passes its text and icon through `HybridBattery`.
 - The estimate: Maps' figure, but never below the kept level, or below the battery now when that is already lower (the
   car keeps it about where it is).
 - The car's battery comes from BYD Destroyer Services (as for the Car info card: Maps must be allowed there), read at
   most every 30 s. Without it, the kept level alone is used.
-- **BYD Settings → Battery**: on or off (off: Maps' own figure), and the level the car keeps (15 to 50%, 25% at first).
+- **BYD Settings → Battery**: **Off** (no battery on arrival: the number, and its icon too when fangkampanat's Battery
+  icon patch is in this Maps, since that patch makes Maps safe without one), **EV** (Maps' own planner, made for
+  electric cars) or **Hybrid** (this estimate, the default), and the level the car keeps (15 to 50%, 25% at first).
+- The patch hooks the end of Maps' constructor, after Maps (and fangkampanat's Battery icon patch, at its start) stored
+  the text and icon, so the two patches don't clash. When Hybrid changes a number, it shows as plain text, without
+  that patch's battery drawing.
 - Needs Maps to show the battery on arrival at all, which Maps does only when it knows the car's battery (for example
   with fangkampanat's BYD battery patch). Sentences such as "Arrive with 79%" don't go through this value and stay.
 - A test version: the kept level and how much the engine charges on the way will come from drive logs. Logcat tag
