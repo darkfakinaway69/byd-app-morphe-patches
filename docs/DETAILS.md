@@ -239,7 +239,7 @@ hybrids (DM-i, such as the BYD Destroyer 05). Only Maps' own screens and element
   (`content://google_maps_energy/model`, with `android.car.permission.CAR_ENERGY`); a head unit without one has no
   electric car in Maps. The patch makes Maps see an electric car with a Type 2 plug (its demo vehicle's
   `demo_ev_connector_types` setting), create its energy-model listener for this app's own authority
-  (`app.mapsvoice.byd.energy`, served by `EnergyModelProvider`) without the car permission, accept that provider (every
+  (Maps' package + `.mapsvoice.byd.energy`, served by `EnergyModelProvider`) without the car permission, accept that provider (every
   provider lookup in Maps goes through `EnergyFeed.resolveProvider`, which changes only this one; Maps looks among system
   apps only) and read the model from `EnergyFeed` (Maps' resolver refuses its own package). Every read of the demo
   setting is changed, wherever Maps reads it.
