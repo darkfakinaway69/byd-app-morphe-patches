@@ -23,7 +23,7 @@ Google's TTS app (most BYD units), the device voice stays silent.
 
 - The voice choice is recognized by what the code does (the setting's default, its "local only" and "online only"
   branches, and that "local only" creates the device voice alone), not by its exact layout, so small compiler changes
-  between Maps versions don't break it. Checked against 26.10.120003.E and 26.11.300002.E. If Google really changes
+  between Maps versions don't break it. Checked against 26.10.120003.E, 26.11.300002.E and 26.11.300005.E. If Google really changes
   that code, patching stops with "Unrecognized navigation TTS layout" rather than change the wrong code.
 
 ## Saved Home and Work (Google Maps Automotive)
@@ -235,6 +235,40 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   commits the new one.
   The headlights' light in the drawing is a picture, made by `prebuilt/livecards/headlights.py`.
 - Logcat tag: `MapsCarInfo`.
+
+## BYD battery planner (Google Maps Automotive)
+
+Maps' own electric-car planner (battery on arrival, "Arrive with", charging) with the car's battery, for BYD plug-in
+hybrids (DM-i, such as the BYD Destroyer 05). Only Maps' own screens and elements: nothing is drawn by the patch.
+
+- **The battery feed** (`EnergyFeed`): the Automotive build reads a car's energy model from the car maker's provider
+  (`content://google_maps_energy/model`, with `android.car.permission.CAR_ENERGY`); a head unit without one has no
+  electric car in Maps. The patch makes Maps see an electric car with a Type 2 plug (its demo vehicle's
+  `demo_ev_connector_types` setting), create its energy-model listener for this app's own authority
+  (Maps' package + `.mapsvoice.byd.energy`, served by `EnergyModelProvider`) without the car permission, accept that provider (every
+  provider lookup in Maps goes through `EnergyFeed.resolveProvider`, which changes only this one; Maps looks among system
+  apps only) and read the model from `EnergyFeed` (Maps' resolver refuses its own package). Every read of the demo
+  setting is changed, wherever Maps reads it.
+- **The model** comes from BYD Destroyer Services alone: `get_car_info`'s `battery_energy` and `battery_capacity` (kWh,
+  API 9; the size is set in that app: Dynamic 8.3, Premium 18.3 or your own). Read every 10 s; a reading is fresh for
+  30 s, then the model is withdrawn. Maps must be allowed in BYD Destroyer Services. The choice is made once, when
+  Maps' Application starts, so every hook agrees for the whole run.
+- **The car's other figures** follow the battery size: up to 12 kWh the Dynamic's (1,575 kg with the driver, 132 kW
+  motor, 3.3 kW AC charging), above it the Premium's (1,695 kg, 145 kW, 6.6 kW). Road load from the car's size and
+  weight: rolling resistance 0.009 × weight, drag ½ · 1.2 · Cd 0.28 · 2.33 m². Estimates, not measured.
+- **Hybrid, battery on arrival**: Maps' figure assumes the battery is the car's only power, so on a hybrid it counts down
+  far below 0%. Every battery-on-arrival percentage Maps shows (guidance card, stops, search and place rows) comes from
+  one value (BatteryOnArrivalInfo); at the end of its constructor the text passes through `HybridBattery.arrivalText`:
+  Maps' figure, but never below the level the car keeps (15 to 50%, 25% at first), or below the battery now when that is
+  already lower. Sentences such as "Arrive with 79%" don't go through this value and stay Maps'.
+- **Hybrid, charging stops**: Maps adds charging stops by itself on a route longer than the battery, when one Google flag
+  is on. The flag's getter passes its value through `HybridBattery.daisyChain`: with **Don't add** (the default) it is
+  off, Google's own state without automatic stops; chargers can still be searched and added.
+- **BYD Settings → Battery**: **Off** (stock Maps), **EV** (Maps' planner as it is) or **Hybrid**; Off until you choose, the
+  kept level and the charging stops. On/off and the charging stops apply after Maps restarts (Maps reads the vehicle
+  when it starts).
+- Don't apply it together with another patch that feeds Maps the battery. Logcat tags `MapsEnergyFeed` and
+  `MapsHybridBattery`.
 
 ## BYD GPS stability (Google Maps Automotive)
 
