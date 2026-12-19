@@ -381,7 +381,8 @@ plays the song itself for Google's own apps (Google Assistant, Android Auto); fo
 Spotify **9.2.14.22** (`com.spotify.music`, APKM) has its own patches in
 [spotify-for-byd-destroyer](https://github.com/darkfakinaway69/spotify-for-byd-destroyer) (package name, sign-in, the
 BYD instrument cluster, player location). **Live card: Now playing support** and **Assistant autoplay** stay here and
-work with it, also renamed. Spotify 9.2 no longer serves Google Maps, so Maps connects to it as Waze, a navigation app
+work with it, also renamed. The card takes a Spotify named `com.spotify.…` or `app.morphe.spotify.…` (as the BYD
+Destroyer Assistant does). Spotify 9.2 no longer serves Google Maps, so Maps connects to it as Waze, a navigation app
 on its list; the Assistant still connects as the Google app.
 
 **Lyrics.** With Spotify 9.2.14, **Live card: Now playing support** also passes Spotify's own lyrics to the card.
