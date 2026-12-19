@@ -23,7 +23,7 @@ Google's TTS app (most BYD units), the device voice stays silent.
 
 - The voice choice is recognized by what the code does (the setting's default, its "local only" and "online only"
   branches, and that "local only" creates the device voice alone), not by its exact layout, so small compiler changes
-  between Maps versions don't break it. Checked against 26.10.120003.E and 26.11.300002.E. If Google really changes
+  between Maps versions don't break it. Checked against 26.10.120003.E, 26.11.300002.E and 26.11.300005.E. If Google really changes
   that code, patching stops with "Unrecognized navigation TTS layout" rather than change the wrong code.
 
 ## Saved Home and Work (Google Maps Automotive)
