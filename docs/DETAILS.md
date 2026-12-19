@@ -68,7 +68,7 @@ code, patching stops with a "Saved Home and Work" message.
 - Maps connects to the music apps' players the way Android Auto does (their media browser service) while Maps is on
   screen, and lets them go 10 seconds after Maps leaves the screen. With several apps in the "Music apps" option it
   connects to each and shows the one that started playing last (paused, the one shown stays).
-- The music apps need **Live card: Now playing support** from [spotify-for-byd-destroyer](https://github.com/darkfakinaway69/spotify-for-byd-destroyer) (until 1.2.9 it
+- The music apps need **Live card: Now playing support** from [ytmusic-spotify-for-byd-destroyer](https://github.com/darkfakinaway69/ytmusic-spotify-for-byd-destroyer) (until 1.2.9 it
   was here): it lets Maps into their players and puts their lyrics in their media session's extras.
 - Lyrics, first choice: YouTube Music copies the lyrics Morphe's Third-party lyrics found (every line and its time,
   with your provider choice) and which line is being sung (with your lyrics offset) into its media session's extras,
@@ -370,7 +370,7 @@ Moved to [files-by-google-for-byd-destroyer](https://github.com/darkfakinaway69/
 ## YouTube Music and Spotify
 
 Their patches, **Live card: Now playing support** and **Assistant autoplay** included, are in
-[spotify-for-byd-destroyer](https://github.com/darkfakinaway69/spotify-for-byd-destroyer) (until 1.2.9 those two were here). The Live card in Maps works with them under any
+[ytmusic-spotify-for-byd-destroyer](https://github.com/darkfakinaway69/ytmusic-spotify-for-byd-destroyer) (until 1.2.9 those two were here). The Live card in Maps works with them under any
 package name.
 
 ## Patch log
