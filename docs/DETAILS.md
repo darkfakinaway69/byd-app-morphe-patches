@@ -230,6 +230,24 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   The headlights' light in the drawing is a picture, made by `prebuilt/livecards/headlights.py`.
 - Logcat tag: `MapsCarInfo`.
 
+## BYD hybrid battery on arrival (Google Maps Automotive)
+
+For plug-in hybrids (DM-i, such as the BYD Destroyer 05). Maps' battery on arrival is made for electric cars: it counts
+the battery down for the whole route, so on a hybrid it can go far below 0%. A hybrid never runs its battery flat: once
+it reaches the level the car keeps in hybrid mode, the engine takes over and holds it there.
+
+- Every battery-on-arrival percentage Maps shows (guidance card, stops, search and place rows) comes from one value
+  (BatteryOnArrivalInfo); the patch passes its text through `HybridBattery.arrivalText`.
+- The estimate: Maps' figure, but never below the kept level, or below the battery now when that is already lower (the
+  car keeps it about where it is).
+- The car's battery comes from BYD Destroyer Services (as for the Car info card: Maps must be allowed there), read at
+  most every 30 s. Without it, the kept level alone is used.
+- **BYD Settings → Battery**: on or off (off: Maps' own figure), and the level the car keeps (15 to 50%, 25% at first).
+- Needs Maps to show the battery on arrival at all, which Maps does only when it knows the car's battery (for example
+  with fangkampanat's BYD battery patch). Sentences such as "Arrive with 79%" don't go through this value and stay.
+- A test version: the kept level and how much the engine charges on the way will come from drive logs. Logcat tag
+  `MapsHybridBattery`.
+
 ## BYD GPS stability (Google Maps Automotive)
 
 Based on fangkampanat's BYD GPS interval and BYD location flicker fix (GPLv3). Differences from his:
