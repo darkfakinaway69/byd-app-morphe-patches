@@ -352,6 +352,13 @@ BYD instrument cluster, player location). **Live card: Now playing support** and
 work with it, also renamed. Spotify 9.2 no longer serves Google Maps, so Maps connects to it as Waze, a navigation app
 on its list; the Assistant still connects as the Google app.
 
+**Lyrics.** With Spotify 9.2.14, **Live card: Now playing support** also passes Spotify's own lyrics to the card.
+Once Maps has connected, `SpotifyLyrics` (in Spotify) asks Spotify's lyrics service for the song playing, the one
+Spotify's lyrics screen uses (`color-lyrics/v3/track/…`, made the way Spotify makes it, so Spotify's own sign-in
+applies), and puts the lines, their start times and the line being sung into the extras of Spotify's media session,
+under the same keys as YouTube Music's lyrics. Spotify's own `setExtras` calls keep them. Only while Maps is connected;
+nothing leaves Spotify except Spotify's own request. Logcat tag `MapsNowPlaying` ("Spotify lyrics: …").
+
 ## Patch log
 
 While on, it records everything the app writes to Android's log (including the patches' own messages and crashes)
