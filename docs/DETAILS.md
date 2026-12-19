@@ -259,8 +259,12 @@ hybrids (DM-i, such as the BYD Destroyer 05). Only Maps' own screens and element
 - **Hybrid, battery on arrival**: Maps' figure assumes the battery is the car's only power, so on a hybrid it counts down
   far below 0%. Every battery-on-arrival percentage Maps shows (guidance card, stops, search and place rows) comes from
   one value (BatteryOnArrivalInfo); at the end of its constructor the text passes through `HybridBattery.arrivalText`:
-  Maps' figure, but never below the level the car keeps (15 to 50%, 25% at first), or below the battery now when that is
-  already lower. Sentences such as "Arrive with 79%" don't go through this value and stay Maps'.
+  Maps' figure, but never below the level the car keeps, or below the battery now when that is already lower. Sentences
+  such as "Arrive with 79%" don't go through this value and stay Maps'.
+- **The level the car keeps** follows the car's energy mode. In **Save** (the driver sets a level in the car) it is the
+  car's own level, read from BYD Destroyer Services (API 10: `drive_mode` "keep" and `battery_hold`). In **Auto** (the
+  car's own choice), or with an older Services, it is the level chosen in BYD Settings → Battery (15 to 50%, 25% at
+  first), until drive logs show what Auto keeps. Not yet checked while driving.
 - **Hybrid, charging stops**: Maps adds charging stops by itself on a route longer than the battery, when one Google flag
   is on. The flag's getter passes its value through `HybridBattery.daisyChain`: with **Don't add** (the default) it is
   off, Google's own state without automatic stops; chargers can still be searched and added.
