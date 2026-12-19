@@ -200,6 +200,12 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   you scroll to it. The car's drawing grows or shrinks a little to fill the card.
 - Fuel use is in km/L, worked out from the L/100 km that BYD Destroyer Services gives.
 - Combined range is the electric and fuel range added up. It shows only when the car reports both.
+- **Gear** (BYD Destroyer Services 1.4.10 or newer, API 11): a tile beside Combined range, like Battery and Fuel, with
+  P R N D and the current gear in a filled circle. With an older Services, Combined range is across the card as before.
+- **Instant changes:** while the page reads the car, BYD Destroyer Services listens to the car's own change events for
+  the gear, lights (turn signals, hazards, beams) and doors and windows, and says so on
+  `content://com.overlay.byd.destroyer.services.car/car_info`; the page then reads at once instead of on the next 2-second
+  reading (which stays as a backup). Services stops listening about 15 s after the page stops reading.
 - Settings (BYD Settings → Live cards → Car info → What it shows): a switch for each kind of information and their order
   (Change order; the small card keeps its own), the fuel in litres (on at first) or percent, and the colour and sunroof of the car's drawing (Cosmos Black without a sunroof at first). They are
   for the BYD Destroyer 05 only: the page and the card use them when the BYD Destroyer Services app says the car is one
@@ -270,7 +276,7 @@ hybrids (DM-i, such as the BYD Destroyer 05). Only Maps' own screens and element
 - **Hybrid, charging stops**: Maps adds charging stops by itself on a route longer than the battery, when one Google flag
   is on. The flag's getter passes its value through `HybridBattery.daisyChain`: with **Don't add** (the default) it is
   off, Google's own state without automatic stops; chargers can still be searched and added.
-- **BYD Settings → Battery**: **Off** (stock Maps), **EV** (Maps' planner as it is) or **Hybrid** (the default), the
+- **BYD Settings → Battery**: **Off** (stock Maps), **EV** (Maps' planner as it is) or **Hybrid**; Off until you choose, the
   kept level and the charging stops. On/off and the charging stops apply after Maps restarts (Maps reads the vehicle
   when it starts).
 - Don't apply it together with another patch that feeds Maps the battery. Logcat tags `MapsEnergyFeed` and
