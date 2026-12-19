@@ -344,56 +344,13 @@ patch the `.apkm` it saves in Morphe Manager.
 - **Assistant autoplay**: lets the BYD Destroyer Assistant connect, as Google Assistant, so songs play in the
   background with no Spotify screen. No other app is let in.
 
-## Spotify 9.2.14 (BYD Multi Patcher)
+## Spotify 9.2.14
 
-Spotify **9.2.14.22** (`com.spotify.music`, APKM), with patches based on [BYD Multi Patcher](https://github.com/AR-D-R/BYD-Multi-Patcher)
-(MIT; see NOTICE). Rename it with **Package name** (or Morphe's own **Clone app**, not both) to install it next to another Spotify. For
-**Live card: Now playing support**, Spotify 9.2 no longer serves Google Maps, so Maps connects to it as Waze, a
-navigation app on its list (the Assistant still connects as the Google app). **Live card: Now playing
-support** and **Assistant autoplay** work with it too.
-
-### Package name
-
-Morphe's own **Clone app** for this Spotify, so no second patch source is needed: the same renaming, the same default
-(`.morphe` appended: `com.spotify.music.morphe`) and the same options. **Update permissions** (on) renames the app's
-own permissions, and **Update providers** (on) its content provider names (also those set in its strings), so it
-installs next to another Spotify. It runs last, after the other patches. Keep the name starting with `com.spotify.`
-so Maps' Live card finds it. Use it or Clone app, not both.
-
-### Sign-in on head units (experimental)
-
-Spotify decides how sign-in works from its remote configuration (`android-feature-login:…`), read by name. A head unit
-has no Google Play services, and a patched (re-signed, maybe renamed) Spotify is not the app Google's reCAPTCHA and
-Credential Manager know, so those steps can fail or never answer. After Spotify reads each of these settings, the
-patch replaces its value:
-
-- **No reCAPTCHA** (option, on): `enable_recaptcha_sdk`, `_sdk_v2`, `_email_login`, `_email_otp_login`,
-  `_google_login`, `_magiclink_login`, `_magiclink_generation` off; `enable_recaptcha_non_blocking_all_auth` on.
-- **No Google sign-in services** (option, on): `disable_credential_manager` on; `enable_credential_manager_google_sign_in`,
-  `enable_passkeys_authentication`, `enable_restore_credentials_retrieval` and `_enrollment` off.
-
-BYD Multi Patcher fixed sign-in for Spotify 9.1.78 the same way, by changing one sign-in setting (email codes). Spotify
-may still refuse a sign-in on its servers; this can't be known before trying it.
-
-### Song on the BYD instrument cluster
-
-From BYD Multi Patcher's direct cluster relay. When Spotify's main process starts, `ClusterRelay` connects to
-Spotify's own player (`SpotifyMediaBrowserService`), follows its media session and sends the title, the state (play,
-pause, stop) and the progress (0–100 %) to BYD's `BYDAutoInstrumentDevice`, with Spotify as the music source (18),
-as BYD's own Spotify did. Spotify's player lets in only the apps on its list; the patch lets Spotify itself in too
-(under its original name, `com.spotify.music`, also when cloned). The BYD instrument permissions are added to the
-manifest. On a head unit without BYD's instrument API, nothing
-happens. Logcat tag `SpotifyBydCluster`.
-
-### Player location
-
-From BYD Multi Patcher's left-hand player position, chosen in the patch's **Location** option. On **Left** (the
-default), on Spotify's large-screen layout (`large_main.xml`) the empty placeholder `display_cutout_placeholder_start`
-becomes `PlayerLocation`. Before every frame it mirrors Spotify's main layout left to right and mirrors each of its
-panels back around its own centre: the player moves to the left while everything still reads left to right, and
-Spotify's own animations are unchanged. On **Right**, Spotify's own layout is left as it is.
-
-All the Spotify settings are chosen in Morphe Manager when patching; to change one, patch Spotify again.
+Spotify **9.2.14.22** (`com.spotify.music`, APKM) has its own patches in
+[spotify-for-byd-destroyer](https://github.com/darkfakinaway69/spotify-for-byd-destroyer) (package name, sign-in, the
+BYD instrument cluster, player location). **Live card: Now playing support** and **Assistant autoplay** stay here and
+work with it, also renamed. Spotify 9.2 no longer serves Google Maps, so Maps connects to it as Waze, a navigation app
+on its list; the Assistant still connects as the Google app.
 
 ## Patch log
 
@@ -430,8 +387,6 @@ Patches: `patches/src/main/kotlin/app/mapsvoice/patches/`. The code they add to 
 - `maps/microg/` and `maps/android10/` (patches only): MicroG-RE support (with `GmsCoreNames.kt`, Play services' names) and Android 10 support (Maps); `maps/MapsCode.kt`
   holds what Maps' patches share. In the extension, `maps/MapsSupport` is MicroG-RE support's runtime side. Android 10
   support's code is the separate mapscompat extension in `prebuilt/mapscompat/`.
-- `spotify/`: the Spotify 9.2.14 patches (BYD Multi Patcher): `cluster/` (Song on the BYD instrument cluster), `layout/`
-  (Player location); Sign-in on head units and Package name have no extension code.
 - `patchlog/`: Patch log.
 
 Not in folders yet: patches in `music/` (Assistant autoplay; `SpotifyPlayerAccess.kt`: letting an app into Spotify's player, shared with Live card: Now playing support), Maps' voice and Home/Work
