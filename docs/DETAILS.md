@@ -230,27 +230,38 @@ aside) is Now playing's, so selecting this patch applies that one too. Without a
   The headlights' light in the drawing is a picture, made by `prebuilt/livecards/headlights.py`.
 - Logcat tag: `MapsCarInfo`.
 
-## BYD hybrid battery on arrival (Google Maps Automotive)
+## BYD battery planner (Google Maps Automotive)
 
-For plug-in hybrids (DM-i, such as the BYD Destroyer 05). Maps' battery on arrival is made for electric cars: it counts
-the battery down for the whole route, so on a hybrid it can go far below 0%. A hybrid never runs its battery flat: once
-it reaches the level the car keeps in hybrid mode, the engine takes over and holds it there.
+Maps' own electric-car planner (battery on arrival, "Arrive with", charging) with the car's battery, for BYD plug-in
+hybrids (DM-i, such as the BYD Destroyer 05). Only Maps' own screens and elements: nothing is drawn by the patch.
 
-- Every battery-on-arrival percentage Maps shows (guidance card, stops, search and place rows) comes from one value
-  (BatteryOnArrivalInfo); the patch passes its text and icon through `HybridBattery`.
-- The estimate: Maps' figure, but never below the kept level, or below the battery now when that is already lower (the
-  car keeps it about where it is).
-- The car's battery comes from BYD Destroyer Services (as for the Car info card: Maps must be allowed there), read at
-  most every 30 s. Without it, the kept level alone is used.
-- **BYD Settings → Battery**: **Off** (no battery on arrival: the number, and its icon too when fangkampanat's Battery
-  icon patch is in this Maps, since that patch makes Maps safe without one), **EV** (Maps' own planner, made for
-  electric cars) or **Hybrid** (this estimate, the default), and the level the car keeps (15 to 50%, 25% at first).
-- The patch hooks the end of Maps' constructor, after Maps (and fangkampanat's Battery icon patch, at its start) stored
-  the text and icon, so the two patches don't clash. When Hybrid changes a number, it shows as plain text, without
-  that patch's battery drawing.
-- Needs Maps to show the battery on arrival at all, which Maps does only when it knows the car's battery (for example
-  with fangkampanat's BYD battery patch). Sentences such as "Arrive with 79%" don't go through this value and stay.
-- A test version: the kept level and how much the engine charges on the way will come from drive logs. Logcat tag
+- **The battery feed** (`EnergyFeed`): the Automotive build reads a car's energy model from the car maker's provider
+  (`content://google_maps_energy/model`, with `android.car.permission.CAR_ENERGY`); a head unit without one has no
+  electric car in Maps. The patch makes Maps see an electric car with a Type 2 plug (its demo vehicle's
+  `demo_ev_connector_types` setting), create its energy-model listener for this app's own authority
+  (`app.mapsvoice.byd.energy`, served by `EnergyModelProvider`) without the car permission, accept that provider (every
+  provider lookup in Maps goes through `EnergyFeed.resolveProvider`, which changes only this one; Maps looks among system
+  apps only) and read the model from `EnergyFeed` (Maps' resolver refuses its own package). Every read of the demo
+  setting is changed, wherever Maps reads it.
+- **The model** comes from BYD Destroyer Services alone: `get_car_info`'s `battery_energy` and `battery_capacity` (kWh,
+  API 9; the size is set in that app: Dynamic 8.3, Premium 18.3 or your own). Read every 10 s; a reading is fresh for
+  30 s, then the model is withdrawn. Maps must be allowed in BYD Destroyer Services. The choice is made once, when
+  Maps' Application starts, so every hook agrees for the whole run.
+- **The car's other figures** follow the battery size: up to 12 kWh the Dynamic's (1,575 kg with the driver, 132 kW
+  motor, 3.3 kW AC charging), above it the Premium's (1,695 kg, 145 kW, 6.6 kW). Road load from the car's size and
+  weight: rolling resistance 0.009 × weight, drag ½ · 1.2 · Cd 0.28 · 2.33 m². Estimates, not measured.
+- **Hybrid, battery on arrival**: Maps' figure assumes the battery is the car's only power, so on a hybrid it counts down
+  far below 0%. Every battery-on-arrival percentage Maps shows (guidance card, stops, search and place rows) comes from
+  one value (BatteryOnArrivalInfo); at the end of its constructor the text passes through `HybridBattery.arrivalText`:
+  Maps' figure, but never below the level the car keeps (15 to 50%, 25% at first), or below the battery now when that is
+  already lower. Sentences such as "Arrive with 79%" don't go through this value and stay Maps'.
+- **Hybrid, charging stops**: Maps adds charging stops by itself on a route longer than the battery, when one Google flag
+  is on. The flag's getter passes its value through `HybridBattery.daisyChain`: with **Don't add** (the default) it is
+  off, Google's own state without automatic stops; chargers can still be searched and added.
+- **BYD Settings → Battery**: **Off** (stock Maps), **EV** (Maps' planner as it is) or **Hybrid** (the default), the
+  kept level and the charging stops. On/off and the charging stops apply after Maps restarts (Maps reads the vehicle
+  when it starts).
+- Don't apply it together with another patch that feeds Maps the battery. Logcat tags `MapsEnergyFeed` and
   `MapsHybridBattery`.
 
 ## BYD GPS stability (Google Maps Automotive)
